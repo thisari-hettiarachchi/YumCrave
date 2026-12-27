@@ -26,14 +26,73 @@
     };
   });
 
-  /** Every word has to match. Dishes with the words in their name come first. */
+  /** Spellings that sound the same count as the same: kookie, cookie. */
+  const simplify = (text) => text.replace(/ph/g, "f").replace(/k/g, "c");
+
+  /**
+   * Counts the typing mistakes between a typed word and a menu word: a wrong,
+   * missing or extra letter, or two letters swapped. Longer words may still be
+   * unfinished, so they are compared with the start of the menu word.
+   */
+  function mistakes(typed, word) {
+    let before = [];
+    let last = Array.from({ length: word.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= typed.length; i++) {
+      const row = [i];
+      for (let j = 1; j <= word.length; j++) {
+        const same = typed[i - 1] === word[j - 1];
+        row[j] = Math.min(last[j] + 1, row[j - 1] + 1, last[j - 1] + (same ? 0 : 1));
+        const swapped = i > 1 && j > 1 && typed[i - 1] === word[j - 2] && typed[i - 2] === word[j - 1];
+        if (swapped) row[j] = Math.min(row[j], before[j - 2] + 1);
+      }
+      before = last;
+      last = row;
+    }
+    return typed.length > 4 ? Math.min(...last) : last[word.length];
+  }
+
+  /** 0 for a match, 1 or 2 for a near miss, Infinity for no match. */
+  function distance(typed, dish) {
+    if (dish.words.includes(typed)) return 0;
+    if (typed.length < 4) return Infinity; // too short to guess
+    const allowed = typed.length < 7 ? 1 : 2;
+    const simple = simplify(typed);
+    const closest = Math.min(...dish.words.match(/[a-z]+/g).map(simplify)
+      .filter((word) => word[0] === simple[0])
+      // Four letters with one wrong is usually another word: rice is not rich.
+      .filter((word) => simple.length > 4 || word.length !== simple.length)
+      .map((word) => mistakes(simple, word)));
+    return closest <= allowed ? Math.max(1, closest) : Infinity;
+  }
+
+  /**
+   * Every word has to match. Only the closest dishes are kept, so near misses
+   * show up only when nothing matches exactly. Matches in the name come first.
+   */
   function find(query) {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
-    const inName = (dish) => words.every((word) => dish.title.includes(word));
-    return dishes
-      .filter((dish) => words.every((word) => dish.words.includes(word)))
-      .sort((a, b) => inName(b) - inName(a));
+    if (!words.length) return { found: [], exact: true };
+
+    const scored = dishes.map((dish) => ({
+      dish,
+      score: words.reduce((sum, word) => sum + distance(word, dish), 0)
+    }));
+    const best = Math.min(...scored.map(({ score }) => score));
+    // "late" is inside "chocolate", but may well be a mistyped "latte".
+    const startsWord = (dish) => words.every((word) => ` ${dish.words}`.includes(` ${word}`));
+    const limit = best === 0 && !dishes.some(startsWord) ? 1 : best;
+    const inName = (dish) => words.every((word) => distance(word, { words: dish.title }) < Infinity);
+
+    // A search for "latte" should list the latte before the platter.
+    const rank = (dish) => inName(dish) + (inName(dish) && startsWord(dish));
+
+    return {
+      found: best === Infinity ? [] : scored
+        .filter(({ score }) => score <= limit)
+        .map(({ dish }) => dish)
+        .sort((a, b) => rank(b) - rank(a)),
+      exact: best === 0
+    };
   }
 
   function row(dish) {
@@ -51,10 +110,11 @@
 
   function render() {
     const query = input.value.trim();
-    const found = find(query);
+    const { found, exact } = find(query);
+    const total = `${found.length} ${found.length === 1 ? "dish" : "dishes"}`;
     panel.hidden = !query;
     status.textContent = found.length
-      ? `${found.length} ${found.length === 1 ? "dish" : "dishes"}`
+      ? `${exact ? "" : "Closest match: "}${total}`
       : `No dish matches “${query}”. Try burger, pizza or mint.`;
     results.replaceChildren(...found.map(row));
   }
@@ -81,8 +141,8 @@
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const query = input.value.trim();
-    const found = find(query);
-    if (found.length) showInMenu(`Results for “${query}”`, found.map((dish) => dish.id));
+    const { found, exact } = find(query);
+    if (found.length) showInMenu(`${exact ? "Results for" : "Closest to"} “${query}”`, found.map((dish) => dish.id));
   });
 
   results.addEventListener("click", (event) => {
