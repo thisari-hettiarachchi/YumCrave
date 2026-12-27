@@ -20,6 +20,10 @@
     <link rel="stylesheet" href="./assets/css/style.css">
     <link rel="stylesheet" href="./assets/css/story.css">
     <link rel="stylesheet" href="./assets/css/menu.css">
+    <link rel="stylesheet" href="./assets/css/sections.css">
+    <link rel="stylesheet" href="./assets/css/cart.css">
+
+    <noscript><style>[data-add], .cart-btn { display: none; }</style></noscript>
 
   </head>
 
@@ -40,7 +44,7 @@
             </li>
 
             <li class="nav-item">
-              <a href="#food-menu" class="navbar-link" data-nav-link>Menu</a>
+              <a href="#menu-items" class="navbar-link" data-nav-link>Menu</a>
             </li>
 
             <li class="nav-item">
@@ -57,6 +61,10 @@
         <div class="header-btn-group">
           <button class="search-btn" aria-label="Search" data-search-btn>
             <ion-icon name="search-outline"></ion-icon>
+          </button>
+          <button type="button" class="cart-btn" aria-label="Open cart, empty" aria-haspopup="dialog" data-cart-open>
+            <ion-icon name="bag-handle-outline"></ion-icon>
+            <span class="cart-count" data-cart-count hidden></span>
           </button>
           <div class="search-bar hidden">
             <input type="text" placeholder="Search..." data-search-input>
@@ -101,8 +109,13 @@
 
               <div class="scene-body">
                 <div data-intro>
-                  <h2 class="scene-title">Best Quality Good Taste</h2>
-                  <a href="#food-menu" class="btn scene-btn">Check out Menu <span class="btn-icon" aria-hidden="true"></span></a>
+                  <p class="delivery-status" data-delivery-status hidden></p>
+                  <h2 class="scene-title">Cravings Made Delicious.</h2>
+                  <p class="scene-text">Burgers, pizza, pasta, desserts and cold drinks, made fresh in Colombo, Kandy and Galle.</p>
+                  <div class="hero-actions">
+                    <a href="#menu-items" class="btn scene-btn">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
+                    <a href="#food-menu" class="btn btn-quiet">Explore Menu</a>
+                  </div>
                 </div>
 
                 <ul class="scene-steps" data-steps>
@@ -117,7 +130,7 @@
 
                 <div data-details>
                   <p class="scene-text">Sink your teeth into our juicy, perfectly grilled burgers, loaded with fresh ingredients and bold flavors.</p>
-                  <a href="#contact-us" class="btn scene-btn">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
+                  <a href="#menu-items" class="btn scene-btn" data-show="burgers">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
                 </div>
               </div>
 
@@ -149,7 +162,7 @@
 
                 <div data-details>
                   <p class="scene-text">Indulge in our cheesy, crispy, and flavorful pizzas, topped with the freshest ingredients to satisfy your cravings.</p>
-                  <a href="#contact-us" class="btn scene-btn">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
+                  <a href="#menu-items" class="btn scene-btn" data-show="pizzas">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
                 </div>
               </div>
 
@@ -179,7 +192,7 @@
 
                 <div data-details>
                   <p class="scene-text">Savor the richness of our handcrafted pasta dishes, cooked to perfection with delicious sauces and toppings.</p>
-                  <a href="#contact-us" class="btn scene-btn">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
+                  <a href="#menu-items" class="btn scene-btn" data-show="pastas">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
                 </div>
               </div>
 
@@ -210,7 +223,7 @@
 
                 <div data-details>
                   <p class="scene-text">Delight in our heavenly desserts, crafted to add the perfect sweet ending to your meal.</p>
-                  <a href="#contact-us" class="btn scene-btn">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
+                  <a href="#menu-items" class="btn scene-btn" data-show="desserts">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
                 </div>
               </div>
 
@@ -240,7 +253,7 @@
 
                 <div data-details>
                   <p class="scene-text">Quench your thirst with our refreshing drinks, crafted to complement every bite perfectly.</p>
-                  <a href="#contact-us" class="btn scene-btn">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
+                  <a href="#menu-items" class="btn scene-btn" data-show="drinks">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
                 </div>
               </div>
 
@@ -260,33 +273,22 @@
 
         
         <!-- 
-          - #ABOUT
+          - #TODAY'S SPECIAL
         -->
 
-        <section class="about" id="about" data-table>
-          <div class="table-stage" data-table-stage>
-            <div class="table-track" data-table-track>
-
-              <div class="table">
-                <img class="table-photo" src="./assets/media/table.webp" width="4560" height="690" loading="lazy"
-                  alt="A burger, a pizza, pasta, a chocolate dessert and a glass of cola side by side on one long table">
-                <h2 class="table-title">Welcome to YumCrave</h2>
-                <img class="table-photo table-front" src="./assets/media/table-front.webp" width="4560" height="690" loading="lazy" alt="">
-              </div>
-
-              <div class="about-content">
-                <p>
-                  We’re dedicated to delivering delicious, high-quality meals quickly and conveniently.
-                  Enjoy our handcrafted pasta, pizzas, burgers, refreshing drinks, and irresistible desserts, all made with fresh ingredients.
-                </p>
-                <p>
-                  Whether dining in, taking out, or ordering online, we promise great taste and friendly service.
-                  At YumCrave, every meal is crafted with love to bring people together over good food!
-                </p>
-                <a href="#contact-us" class="btn scene-btn">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
-              </div>
-
+        <section class="special" id="special" data-id="double-burger-combo" data-price="2990">
+          <div class="special-food">
+            <img src="./assets/media/menu-crispy-chicken-burger.webp" width="720" height="595" loading="lazy" alt="">
+            <img src="./assets/media/menu-bbq-chicken-burger.webp" width="658" height="644" loading="lazy" alt="">
+          </div>
+          <div class="special-info">
+            <p class="special-tag">Limited-time offer</p>
+            <h2 class="special-title">Crave More, Spend Less!</h2>
+            <div class="special-deal">
+              <h3 class="item-name">Double Burger Combo</h3>
+              <p class="special-price"><span>Rs.</span> 2,990</p>
             </div>
+            <button type="button" class="btn" aria-label="Order Now, add Double Burger Combo to cart" data-add>Order Now <span class="btn-icon" aria-hidden="true"></span></button>
           </div>
         </section>
 
@@ -299,9 +301,9 @@
           <h2 class="menu-title">Pick your favorite</h2>
 
           <div class="categories" role="group" aria-label="Menu categories" data-filters hidden>
-            <button type="button" class="category" data-filter="all" aria-pressed="true">
+            <button type="button" class="category" data-filter="popular" aria-pressed="true">
               <img src="./assets/media/menu-burger-platter.webp" width="700" height="480" loading="lazy" alt="">
-              <span class="category-name">All</span>
+              <span class="category-name">Popular</span>
               <span class="category-count" data-count></span>
             </button>
             <button type="button" class="category" data-filter="burgers" aria-pressed="false">
@@ -331,297 +333,574 @@
             </button>
           </div>
 
+          <h3 class="list-title" data-list-title>Full Menu</h3>
+
           <ul class="item-list" data-items>
-            <li class="item item-wide" data-category="burgers" style="--i: 0">
+            <li class="item item-wide" data-category="burgers" data-id="burger-platter" data-price="3900" data-popular style="--i: 0">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-burger-platter.webp" width="700" height="480" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Burger Platter</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.9 out of 5">4.9</p>
+                      <p class="item-badge">Best Seller</p>
+                    </div>
+                    <h4 class="item-name">Burger Platter</h4>
                     <p class="item-text">Two beef burgers with fries, ketchup and dipping sauce on a board.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 3,900</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Burger Platter">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Burger Platter to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="pizzas" style="--i: 1">
+            <li class="item" data-category="pizzas" data-id="margherita-pizza" data-price="2200" data-popular style="--i: 1">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-margherita-pizza.webp" width="700" height="410" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Margherita Pizza</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.8 out of 5">4.8</p>
+                      <p class="item-badge">Best Seller</p>
+                    </div>
+                    <h4 class="item-name">Margherita Pizza</h4>
                     <p class="item-text">Tomato, melted mozzarella and fresh basil on a golden crust.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 2,200</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Margherita Pizza">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Margherita Pizza to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="burgers" style="--i: 2">
+            <li class="item" data-category="burgers" data-id="crispy-chicken-burger" data-price="1450" style="--i: 2">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-crispy-chicken-burger.webp" width="720" height="595" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Crispy Chicken Burger</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.7 out of 5">4.7</p>
+                    </div>
+                    <h4 class="item-name">Crispy Chicken Burger</h4>
                     <p class="item-text">Crispy chicken, melted cheese sauce, tomato and curly lettuce.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 1,450</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Crispy Chicken Burger">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Crispy Chicken Burger to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="drinks" style="--i: 3">
+            <li class="item" data-category="drinks" data-id="mint-lime-mojito" data-price="800" data-popular style="--i: 3">
+              <div class="item-deal">
+                <div class="item-card">
+                  <div class="item-food">
+                    <img src="./assets/media/menu-mint-lime-mojito.webp" width="576" height="881" loading="lazy" alt="">
+                  </div>
+                  <div class="item-info">
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.8 out of 5">4.8</p>
+                      <p class="item-badge">Best Seller</p>
+                    </div>
+                    <h4 class="item-name">Mint Lime Mojito</h4>
+                    <p class="item-text">Lime, fresh mint and plenty of crushed ice.</p>
+                    <div class="item-foot">
+                      <p class="item-price"><span>Rs.</span> 800</p>
+                      <button type="button" class="btn item-btn" aria-label="Add Mint Lime Mojito to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="item" data-category="drinks" data-id="iced-latte" data-price="900" style="--i: 4">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-iced-latte.webp" width="394" height="864" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Iced Latte</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.6 out of 5">4.6</p>
+                    </div>
+                    <h4 class="item-name">Iced Latte</h4>
                     <p class="item-text">Coffee and cold milk over plenty of ice.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 900</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Iced Latte">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Iced Latte to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="desserts" style="--i: 4">
+            <li class="item" data-category="desserts" data-id="berry-macaron" data-price="850" data-popular style="--i: 5">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-berry-macaron.webp" width="506" height="616" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Berry Macaron</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.9 out of 5">4.9</p>
+                      <p class="item-badge">Best Seller</p>
+                    </div>
+                    <h4 class="item-name">Berry Macaron</h4>
                     <p class="item-text">Pink macaron filled with berry cream, topped with strawberry and raspberry.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 850</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Berry Macaron">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Berry Macaron to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="pastas" style="--i: 5">
+            <li class="item" data-category="pastas" data-id="spaghetti-carbonara" data-price="1950" data-popular style="--i: 6">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-spaghetti-carbonara.webp" width="720" height="345" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Spaghetti Carbonara</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.8 out of 5">4.8</p>
+                      <p class="item-badge">Best Seller</p>
+                    </div>
+                    <h4 class="item-name">Spaghetti Carbonara</h4>
                     <p class="item-text">Spaghetti in a creamy sauce with crispy bacon and pepper.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 1,950</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Spaghetti Carbonara">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Spaghetti Carbonara to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="desserts" style="--i: 6">
+            <li class="item" data-category="desserts" data-id="cookie-cupcake" data-price="700" style="--i: 7">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-cookie-cupcake.webp" width="720" height="953" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Cookies and Cream Cupcake</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.7 out of 5">4.7</p>
+                    </div>
+                    <h4 class="item-name">Cookies and Cream Cupcake</h4>
                     <p class="item-text">Cookie crumb cupcake with cream frosting and chocolate sauce.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 700</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Cookies and Cream Cupcake">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Cookies and Cream Cupcake to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="pizzas" style="--i: 7">
+            <li class="item" data-category="drinks" data-id="strawberry-soda" data-price="850" style="--i: 8">
+              <div class="item-deal">
+                <div class="item-card">
+                  <div class="item-food">
+                    <img src="./assets/media/menu-strawberry-soda.webp" width="502" height="894" loading="lazy" alt="">
+                  </div>
+                  <div class="item-info">
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.5 out of 5">4.5</p>
+                    </div>
+                    <h4 class="item-name">Strawberry Soda</h4>
+                    <p class="item-text">Sparkling strawberry with fresh slices, mint and ice.</p>
+                    <div class="item-foot">
+                      <p class="item-price"><span>Rs.</span> 850</p>
+                      <button type="button" class="btn item-btn" aria-label="Add Strawberry Soda to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="item" data-category="pizzas" data-id="extra-cheese-pizza" data-price="2400" style="--i: 9">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-extra-cheese-pizza.webp" width="702" height="487" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Extra Cheese Pizza</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.7 out of 5">4.7</p>
+                    </div>
+                    <h4 class="item-name">Extra Cheese Pizza</h4>
                     <p class="item-text">Tomato sauce under a thick layer of stretchy, golden cheese.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 2,400</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Extra Cheese Pizza">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Extra Cheese Pizza to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="burgers" style="--i: 8">
+            <li class="item" data-category="burgers" data-id="bbq-chicken-burger" data-price="1650" style="--i: 10">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-bbq-chicken-burger.webp" width="658" height="644" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">BBQ Chicken Burger</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.7 out of 5">4.7</p>
+                    </div>
+                    <h4 class="item-name">BBQ Chicken Burger</h4>
                     <p class="item-text">Crispy chicken, bacon, cheddar and sticky barbecue sauce.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 1,650</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order BBQ Chicken Burger">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add BBQ Chicken Burger to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="pastas" style="--i: 9">
+            <li class="item" data-category="pastas" data-id="spaghetti" data-price="1850" style="--i: 11">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-spaghetti.webp" width="720" height="399" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Spaghetti Bolognese</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.7 out of 5">4.7</p>
+                    </div>
+                    <h4 class="item-name">Spaghetti Bolognese</h4>
                     <p class="item-text">Spaghetti in rich meat sauce, topped with parmesan and herbs.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 1,850</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Spaghetti Bolognese">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Spaghetti Bolognese to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="desserts" style="--i: 10">
+            <li class="item" data-category="drinks" data-id="chocolate-cookie-shake" data-price="1100" style="--i: 12">
+              <div class="item-deal">
+                <div class="item-card">
+                  <div class="item-food">
+                    <img src="./assets/media/menu-chocolate-cookie-shake.webp" width="436" height="805" loading="lazy" alt="">
+                  </div>
+                  <div class="item-info">
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.7 out of 5">4.7</p>
+                    </div>
+                    <h4 class="item-name">Chocolate Cookie Shake</h4>
+                    <p class="item-text">Chocolate shake with whipped cream, cookie crumbs and sauce.</p>
+                    <div class="item-foot">
+                      <p class="item-price"><span>Rs.</span> 1,100</p>
+                      <button type="button" class="btn item-btn" aria-label="Add Chocolate Cookie Shake to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="item" data-category="desserts" data-id="blueberry-tart" data-price="750" style="--i: 13">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-blueberry-tart.webp" width="528" height="446" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Blueberry Tart</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.6 out of 5">4.6</p>
+                    </div>
+                    <h4 class="item-name">Blueberry Tart</h4>
                     <p class="item-text">Crisp tart shell with blueberries, whipped cream and mint.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 750</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Blueberry Tart">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Blueberry Tart to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="pizzas" style="--i: 11">
+            <li class="item" data-category="pizzas" data-id="double-pepperoni-pizza" data-price="2800" style="--i: 14">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-double-pepperoni-pizza.webp" width="637" height="312" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Double Pepperoni Pizza</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.7 out of 5">4.7</p>
+                    </div>
+                    <h4 class="item-name">Double Pepperoni Pizza</h4>
                     <p class="item-text">Pepperoni from edge to edge over melted mozzarella.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 2,800</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Double Pepperoni Pizza">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Double Pepperoni Pizza to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="pastas" style="--i: 12">
+            <li class="item" data-category="pastas" data-id="penne-mozzarella" data-price="1650" style="--i: 15">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-penne-mozzarella.webp" width="647" height="386" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Penne Mozzarella</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.5 out of 5">4.5</p>
+                    </div>
+                    <h4 class="item-name">Penne Mozzarella</h4>
                     <p class="item-text">Penne in tomato sauce with mozzarella and basil.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 1,650</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Penne Mozzarella">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Penne Mozzarella to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="desserts" style="--i: 13">
+            <li class="item" data-category="drinks" data-id="mango-passion-smoothie" data-price="950" style="--i: 16">
+              <div class="item-deal">
+                <div class="item-card">
+                  <div class="item-food">
+                    <img src="./assets/media/menu-mango-passion-smoothie.webp" width="465" height="807" loading="lazy" alt="">
+                  </div>
+                  <div class="item-info">
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.6 out of 5">4.6</p>
+                    </div>
+                    <h4 class="item-name">Mango Passion Smoothie</h4>
+                    <p class="item-text">Mango and passion fruit, topped with cream and mango cubes.</p>
+                    <div class="item-foot">
+                      <p class="item-price"><span>Rs.</span> 950</p>
+                      <button type="button" class="btn item-btn" aria-label="Add Mango Passion Smoothie to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="item" data-category="desserts" data-id="neapolitan-cupcake" data-price="650" style="--i: 17">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-neapolitan-cupcake.webp" width="591" height="813" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Neapolitan Cupcake</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.5 out of 5">4.5</p>
+                    </div>
+                    <h4 class="item-name">Neapolitan Cupcake</h4>
                     <p class="item-text">Vanilla, strawberry and chocolate in one cupcake with a wafer on top.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 650</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Neapolitan Cupcake">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Neapolitan Cupcake to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="pizzas" style="--i: 14">
+            <li class="item" data-category="pizzas" data-id="cheese-herb-pizza" data-price="2100" style="--i: 18">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-cheese-herb-pizza.webp" width="720" height="475" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Cheese and Herb Pizza</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.5 out of 5">4.5</p>
+                    </div>
+                    <h4 class="item-name">Cheese and Herb Pizza</h4>
                     <p class="item-text">Melted cheese, golden crust and a handful of chopped herbs.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 2,100</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Cheese and Herb Pizza">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Cheese and Herb Pizza to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="pastas" style="--i: 15">
+            <li class="item" data-category="drinks" data-id="raspberry-milkshake" data-price="1050" style="--i: 19">
+              <div class="item-deal">
+                <div class="item-card">
+                  <div class="item-food">
+                    <img src="./assets/media/menu-raspberry-milkshake.webp" width="292" height="593" loading="lazy" alt="">
+                  </div>
+                  <div class="item-info">
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.6 out of 5">4.6</p>
+                    </div>
+                    <h4 class="item-name">Raspberry Milkshake</h4>
+                    <p class="item-text">Thick raspberry shake with whipped cream and raspberries.</p>
+                    <div class="item-foot">
+                      <p class="item-price"><span>Rs.</span> 1,050</p>
+                      <button type="button" class="btn item-btn" aria-label="Add Raspberry Milkshake to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="item" data-category="pastas" data-id="spaghetti-pomodoro" data-price="1500" style="--i: 20">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-spaghetti-pomodoro.webp" width="720" height="381" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Spaghetti Pomodoro</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.5 out of 5">4.5</p>
+                    </div>
+                    <h4 class="item-name">Spaghetti Pomodoro</h4>
                     <p class="item-text">Spaghetti in tomato sauce, finished with fresh basil.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 1,500</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Spaghetti Pomodoro">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Spaghetti Pomodoro to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="item" data-category="pastas" style="--i: 16">
+            <li class="item" data-category="pastas" data-id="fusilli-parmesan" data-price="1600" style="--i: 21">
               <div class="item-deal">
                 <div class="item-card">
                   <div class="item-food">
                     <img src="./assets/media/menu-fusilli-parmesan.webp" width="632" height="393" loading="lazy" alt="">
                   </div>
                   <div class="item-info">
-                    <h3 class="item-name">Fusilli Parmesan</h3>
+                    <div class="item-meta">
+                      <p class="rating" role="img" aria-label="Rated 4.4 out of 5">4.4</p>
+                    </div>
+                    <h4 class="item-name">Fusilli Parmesan</h4>
                     <p class="item-text">Fusilli in rich tomato sauce with shaved parmesan.</p>
                     <div class="item-foot">
                       <p class="item-price"><span>Rs.</span> 1,600</p>
-                      <a href="#contact-us" class="btn item-btn" aria-label="Order Fusilli Parmesan">Order <span class="btn-icon" aria-hidden="true"></span></a>
+                      <button type="button" class="btn item-btn" aria-label="Add Fusilli Parmesan to cart" data-add>Add to Cart <span class="btn-icon" aria-hidden="true"></span></button>
                     </div>
                   </div>
                 </div>
               </div>
             </li>
           </ul>
+
+          <button type="button" class="btn show-all" data-show-all hidden>See the full menu <span class="btn-icon" aria-hidden="true"></span></button>
+        </section>
+
+
+        <!-- 
+          - #WHY YUMCRAVE
+        -->
+
+        <section class="block why" id="why">
+          <h2 class="section-title">Why Choose YumCrave?</h2>
+          <ul class="why-list">
+            <li class="why-card" data-category="drinks">
+              <ion-icon name="leaf-outline" aria-hidden="true"></ion-icon>
+              <h3>Fresh Ingredients</h3>
+              <p>Vegetables, meat and dairy, prepared fresh in the kitchen each day.</p>
+            </li>
+            <li class="why-card" data-category="burgers">
+              <ion-icon name="restaurant-outline" aria-hidden="true"></ion-icon>
+              <h3>Expert Chefs</h3>
+              <p>Cooks who know their grill, their dough and their sauces.</p>
+            </li>
+            <li class="why-card" data-category="pizzas">
+              <ion-icon name="bicycle-outline" aria-hidden="true"></ion-icon>
+              <h3>Fast Delivery</h3>
+              <p>Hot food from the nearest branch straight to your door.</p>
+            </li>
+            <li class="why-card" data-category="desserts">
+              <ion-icon name="pricetag-outline" aria-hidden="true"></ion-icon>
+              <h3>Affordable Prices</h3>
+              <p>Generous plates at prices that work for any day of the week.</p>
+            </li>
+          </ul>
+        </section>
+
+
+        <!-- 
+          - #ABOUT
+        -->
+
+        <section class="about" id="about" data-table>
+          <div class="table-stage" data-table-stage>
+            <div class="table-track" data-table-track>
+
+              <div class="table">
+                <img class="table-photo" src="./assets/media/table.webp" width="4560" height="690" loading="lazy"
+                  alt="A burger, a pizza, pasta, a chocolate dessert and a glass of cola side by side on one long table">
+                <h2 class="table-title">Welcome to YumCrave</h2>
+                <img class="table-photo table-front" src="./assets/media/table-front.webp" width="4560" height="690" loading="lazy" alt="">
+              </div>
+
+              <div class="about-content">
+                <p>
+                  YumCrave brings burgers, pizza, pasta, desserts and drinks to one table, so nobody has to agree on what to eat.
+                </p>
+                <h3>How we cook</h3>
+                <p>Every dish is made to order. Burgers are grilled, sauces are cooked in our own kitchens, and nothing waits under a lamp.</p>
+                <h3>Our promise</h3>
+                <p>Fresh ingredients, honest portions and friendly service, whether you dine in, take away or order from home.</p>
+                <a href="#delivery" class="btn scene-btn">Discover More <span class="btn-icon" aria-hidden="true"></span></a>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 
+          - #REVIEWS
+          Sample text. Replace it with real reviews, then remove .sample-tag.
+        -->
+
+        <section class="block reviews" id="reviews">
+          <div class="section-head">
+            <h2 class="section-title">What Customers Say</h2>
+            <p class="sample-tag">Sample reviews</p>
+          </div>
+          <ul class="review-list">
+            <li class="review" data-category="burgers">
+              <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
+              <blockquote>The burgers are amazing! Fresh, juicy and absolutely delicious.</blockquote>
+              <p class="review-name"><span class="avatar" aria-hidden="true">C</span> Colombo customer</p>
+            </li>
+            <li class="review" data-category="pizzas">
+              <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
+              <blockquote>The pizza arrived hot and the cheese was still stretching.</blockquote>
+              <p class="review-name"><span class="avatar" aria-hidden="true">K</span> Kandy customer</p>
+            </li>
+            <li class="review" data-category="desserts">
+              <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
+              <blockquote>We came for pasta and stayed for the berry macaron.</blockquote>
+              <p class="review-name"><span class="avatar" aria-hidden="true">G</span> Galle customer</p>
+            </li>
+          </ul>
+        </section>
+
+
+        <!-- 
+          - #ORDER & DELIVERY
+        -->
+
+        <section class="block delivery" id="delivery">
+          <h2 class="section-title">Order &amp; Delivery</h2>
+          <div class="delivery-grid">
+            <ol class="order-steps">
+              <li><h3>Fill your cart</h3><p>Add the dishes you want and set how many.</p></li>
+              <li><h3>Call your branch</h3><p>Ring the nearest branch and read them your cart.</p></li>
+              <li><h3>Delivery or pickup</h3><p>Wait at home, or collect it from the counter for free.</p></li>
+            </ol>
+            <table class="rates">
+              <thead><tr><th scope="col">Area</th><th scope="col">Ready in</th><th scope="col">Charge</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Colombo</th><td>30–45 min</td><td>Rs. 300</td></tr>
+                <tr><th scope="row">Kandy</th><td>30–45 min</td><td>Rs. 250</td></tr>
+                <tr><th scope="row">Galle</th><td>35–50 min</td><td>Rs. 250</td></tr>
+                <tr><th scope="row">Pickup</th><td>20 min</td><td>Free</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
 
@@ -642,28 +921,52 @@
           </div>
 
           <ul class="branch-list">
-            <li>
-              <a href="tel:+9412345678" class="branch branch-colombo">
-                <span class="branch-city"><span>Colombo</span></span>
-                <span class="branch-address">456, Main Street, Colombo</span>
-                <span class="branch-phone">+94 12345678</span>
-              </a>
+            <li class="branch branch-colombo">
+              <h3 class="branch-city"><span>Colombo</span></h3>
+              <p class="branch-address">456, Main Street, Colombo</p>
+              <div class="branch-actions">
+                <a href="tel:+9412345678" class="branch-phone" aria-label="Call the Colombo branch, +94 12345678">+94 12345678</a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=YumCrave%2C%20456%2C%20Main%20Street%2C%20Colombo" class="btn" target="_blank" rel="noopener" aria-label="Directions to the Colombo branch on Google Maps">Directions <span class="btn-icon" aria-hidden="true"></span></a>
+              </div>
             </li>
-            <li>
-              <a href="tel:+9481234567" class="branch branch-kandy">
-                <span class="branch-city"><span>Kandy</span></span>
-                <span class="branch-address">789 Hill Road, Kandy</span>
-                <span class="branch-phone">+94 81234567</span>
-              </a>
+            <li class="branch branch-kandy">
+              <h3 class="branch-city"><span>Kandy</span></h3>
+              <p class="branch-address">789 Hill Road, Kandy</p>
+              <div class="branch-actions">
+                <a href="tel:+9481234567" class="branch-phone" aria-label="Call the Kandy branch, +94 81234567">+94 81234567</a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=YumCrave%2C%20789%20Hill%20Road%2C%20Kandy" class="btn" target="_blank" rel="noopener" aria-label="Directions to the Kandy branch on Google Maps">Directions <span class="btn-icon" aria-hidden="true"></span></a>
+              </div>
             </li>
-            <li>
-              <a href="tel:+9419876543" class="branch branch-galle">
-                <span class="branch-city"><span>Galle</span></span>
-                <span class="branch-address">123 Beach Avenue, Galle</span>
-                <span class="branch-phone">+94 19876543</span>
-              </a>
+            <li class="branch branch-galle">
+              <h3 class="branch-city"><span>Galle</span></h3>
+              <p class="branch-address">123 Beach Avenue, Galle</p>
+              <div class="branch-actions">
+                <a href="tel:+9419876543" class="branch-phone" aria-label="Call the Galle branch, +94 19876543">+94 19876543</a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=YumCrave%2C%20123%20Beach%20Avenue%2C%20Galle" class="btn" target="_blank" rel="noopener" aria-label="Directions to the Galle branch on Google Maps">Directions <span class="btn-icon" aria-hidden="true"></span></a>
+              </div>
             </li>
           </ul>
+        </section>
+
+
+        <!-- 
+          - #NEWSLETTER
+          Set data-endpoint to the address of your mailing list service.
+        -->
+
+        <section class="newsletter" id="newsletter">
+          <h2 class="section-title">Get the Inside Scoop!</h2>
+          <div>
+            <p>Exclusive promotions and new dishes, sent to your inbox before anyone else hears.</p>
+            <form class="newsletter-form" data-newsletter data-endpoint="" novalidate>
+              <label for="newsletter-email">Email address</label>
+              <div class="newsletter-row">
+                <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+                <button class="btn">Subscribe <span class="btn-icon" aria-hidden="true"></span></button>
+              </div>
+              <p class="newsletter-note" role="status" data-newsletter-note></p>
+            </form>
+          </div>
         </section>
 
 
@@ -673,16 +976,79 @@
             <img class="footer-food" src="./assets/media/table-front.webp" width="4560" height="690" loading="lazy" alt="">
           </div>
 
+          <div class="footer-cols">
+            <div>
+              <a href="#home" class="logo">YumCrave</a>
+              <p>Burgers, pizza, pasta, desserts and drinks, made fresh in three cities.</p>
+              <!-- Add your real pages, then uncomment.
+              <ul class="footer-social">
+                <li><a href="https://www.facebook.com/YOUR-PAGE" aria-label="Facebook"><ion-icon name="logo-facebook"></ion-icon></a></li>
+                <li><a href="https://www.instagram.com/YOUR-PAGE" aria-label="Instagram"><ion-icon name="logo-instagram"></ion-icon></a></li>
+                <li><a href="https://www.tiktok.com/@YOUR-PAGE" aria-label="TikTok"><ion-icon name="logo-tiktok"></ion-icon></a></li>
+              </ul>
+              -->
+            </div>
+            <nav aria-label="Footer">
+              <h3>Explore</h3>
+              <ul>
+                <li><a href="#special">Today's Special</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#delivery">Order &amp; Delivery</a></li>
+                <li><a href="#contact-us">Branches</a></li>
+              </ul>
+            </nav>
+            <div>
+              <h3>Menu</h3>
+              <ul>
+                <li><a href="#menu-items" data-show="burgers">Burgers</a></li>
+                <li><a href="#menu-items" data-show="pizzas">Pizzas</a></li>
+                <li><a href="#menu-items" data-show="pastas">Pastas</a></li>
+                <li><a href="#menu-items" data-show="desserts">Desserts</a></li>
+                <li><a href="#menu-items" data-show="drinks">Drinks</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Contact</h3>
+              <ul>
+                <li>Colombo <a href="tel:+9412345678">+94 12345678</a></li>
+                <li>Kandy <a href="tel:+9481234567">+94 81234567</a></li>
+                <li>Galle <a href="tel:+9419876543">+94 19876543</a></li>
+              </ul>
+            </div>
+          </div>
+
           <div class="footer-bar">
-            <ul class="footer-list">
-              <li><a href="#food-menu">Menu</a></li>
-              <li><a href="#about">About Us</a></li>
-              <li><a href="#contact-us">Contact Us</a></li>
-            </ul>
             <p>&copy; 2022 <a href="#home">YumCrave</a>. All Rights Reserved.</p>
+            <p>Prices, ratings, reviews and delivery details are samples.</p>
+            <ul class="footer-list">
+              <li><a href="./privacy.html">Privacy Policy</a></li>
+              <li><a href="./terms.html">Terms</a></li>
+            </ul>
           </div>
         </footer>
         
+
+
+        <!-- 
+          - #CART
+        -->
+
+        <dialog class="cart" aria-labelledby="cart-title" data-cart>
+          <div class="cart-head">
+            <h2 id="cart-title">Your Cart</h2>
+            <button type="button" class="cart-close" aria-label="Close cart" data-cart-close><ion-icon name="close-outline"></ion-icon></button>
+          </div>
+          <p class="cart-empty" data-cart-empty>Nothing here yet. Add a dish from the menu.</p>
+          <ul class="cart-list" data-cart-list></ul>
+          <div class="cart-foot" data-cart-foot>
+            <p class="cart-total">Total <strong data-cart-total></strong></p>
+            <p>Delivery charge not included. Call a branch to place your order.</p>
+            <a href="#contact-us" class="btn" data-cart-close>Call a Branch <span class="btn-icon" aria-hidden="true"></span></a>
+          </div>
+        </dialog>
+
+        <p class="sr-only" role="status" data-cart-status></p>
 
 
         <a href="#home" class="back-top-btn" aria-label="Back to top" data-back-top-btn>
@@ -693,6 +1059,8 @@
         <script src="./assets/js/story.js" defer></script>
         <script src="./assets/js/about.js" defer></script>
         <script src="./assets/js/menu.js" defer></script>
+        <script src="./assets/js/cart.js" defer></script>
+        <script src="./assets/js/newsletter.js" defer></script>
 
         <!-- 
           - ionicon link

@@ -123,13 +123,26 @@
   .category:hover img { transform: translateY(-8px) rotate(-4deg) scale(1.08); }
 }
 
+.list-title {
+  scroll-margin-top: 88px;
+  margin-top: 56px;
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(3.2rem, 3.4vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.show-all { margin: 40px auto 0; display: flex; width: fit-content; }
+
+.show-all[hidden],
 .item[hidden] { display: none; }
 
 .item-list {
   display: grid;
   grid-auto-rows: 1fr; /* same height, so each card hides the one below it */
   gap: 32px clamp(16px, 2vw, 32px);
-  margin-top: 40px;
+  margin-top: 24px;
   list-style: none;
 }
 
@@ -197,7 +210,40 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  margin-top: 44px;
+  margin-top: 28px;
+}
+
+.item-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rating::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: var(--btn);
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
+
+.item-badge {
+  padding: 0 12px;
+  background-color: var(--btn);
+  border-radius: 100px;
+  color: var(--btn-ink, var(--night));
 }
 
 .item-name {
@@ -227,7 +273,7 @@
 
 .item-price {
   font-family: 'Rubik', sans-serif;
-  font-size: 2.8rem;
+  font-size: 2.6rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -242,18 +288,18 @@
   letter-spacing: 0;
 }
 
-/* The whole card is the link. */
-.item-btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+/* A plus instead of the arrow: this adds to the cart. */
+.item-btn {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M20 13v14M13 20h14'/%3E%3C/svg%3E");
+  gap: 12px;
+  min-height: 48px;
+  padding-left: 18px;
+  font-size: 1.5rem;
 }
 
-.item-btn:focus-visible { outline: none; }
-
-.item-card:has(.item-btn:focus-visible) {
-  outline: 3px solid var(--cream);
-  outline-offset: 4px;
+.item-btn .btn-icon {
+  width: 36px;
+  height: 36px;
 }
 
 @media (hover: hover) {
@@ -279,7 +325,7 @@
     grid-auto-flow: dense;
     grid-auto-rows: auto;
     row-gap: 88px;
-    margin-top: 104px;
+    margin-top: 88px;
   }
 
   .item { position: relative; top: auto; }
@@ -292,7 +338,7 @@
     margin-top: -64px;
   }
 
-  .item-info { margin-top: 48px; }
+  .item-info { margin-top: 32px; }
 
   .item-wide { grid-column: span 2; }
 
@@ -328,7 +374,7 @@
   .item-wide .item-card:hover::before { clip-path: inset(0 0 0 0 round 28px); }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1240px) {
   .item-list { grid-template-columns: repeat(3, 1fr); }
 }
 

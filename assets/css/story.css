@@ -106,6 +106,49 @@
   margin-top: 24px;
 }
 
+/* Opening scene: the introduction to the restaurant */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-actions .scene-btn { margin-top: 0; }
+
+[data-intro] .scene-title {
+  max-width: 10ch;
+  font-size: clamp(4.8rem, min(6.4vw, 12svh), 11rem);
+}
+
+[data-intro] .scene-text { margin-top: 20px; }
+
+.delivery-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 500;
+}
+
+.delivery-status[hidden] { display: none; }
+
+.delivery-status::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background-color: var(--cream-dim);
+  border-radius: 50%;
+}
+
+.delivery-status.is-open::before { background-color: hsl(74, 74%, 56%); }
+
+/* Short phones have no room for the introduction under the picture. */
+@media (max-width: 767px) and (max-height: 740px) {
+  .is-live [data-intro] .scene-text { display: none; }
+}
+
 .scene-steps {
   list-style: none;
   display: flex;

@@ -72,7 +72,8 @@
 (function () {
 
   const status = document.querySelector("[data-open-status]");
-  if (!status) return;
+  const delivery = document.querySelector("[data-delivery-status]");
+  if (!status || !delivery) return;
 
   function update() {
     // Sri Lanka is UTC+5:30 all year.
@@ -90,6 +91,11 @@
 
     status.textContent = text;
     status.hidden = false;
+
+    const open = hour >= opens && hour < closes;
+    delivery.textContent = open ? "Delivering now" : text.replace("Closed now, opens", "Delivery starts");
+    delivery.classList.toggle("is-open", open);
+    delivery.hidden = false;
   }
 
   update();

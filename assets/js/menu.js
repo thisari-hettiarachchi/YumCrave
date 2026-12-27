@@ -12,28 +12,58 @@
   const filters = document.querySelector("[data-filters]");
   let deal = () => {};
 
+  const title = document.querySelector("[data-list-title]");
+  const showAll = document.querySelector("[data-show-all]");
+
+  const matches = (item, category) => {
+    if (category === "all") return true;
+    if (category === "popular") return "popular" in item.dataset;
+    return item.dataset.category === category;
+  };
+
+  function show(category) {
+    let name = "Full Menu";
+
+    [...filters.children].forEach((button) => {
+      const chosen = button.dataset.filter === category;
+      button.setAttribute("aria-pressed", String(chosen));
+      if (!chosen) return;
+      name = button.querySelector(".category-name").textContent;
+      // On phones the tiles scroll sideways, so bring the chosen one into view.
+      const left = button.offsetLeft - (filters.clientWidth - button.offsetWidth) / 2;
+      filters.scrollTo({ left, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    });
+
+    title.textContent = category === "popular" ? "Popular Picks" : name;
+    showAll.hidden = category === "all";
+    items.forEach((item) => { item.hidden = !matches(item, category); });
+    deal();
+  }
+
   [...filters.children].forEach((button) => {
-    const { filter } = button.dataset;
-    const total = items.filter((item) => filter === "all" || item.dataset.category === filter).length;
+    const total = items.filter((item) => matches(item, button.dataset.filter)).length;
     button.querySelector("[data-count]").textContent = `${total} ${total === 1 ? "item" : "items"}`;
   });
 
   filters.hidden = false;
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("button");
-    if (!button || button.getAttribute("aria-pressed") === "true") return;
-
-    const category = button.dataset.filter;
-    [...filters.children].forEach((other) => {
-      other.setAttribute("aria-pressed", String(other === button));
-    });
-    // On phones the tiles scroll sideways, so bring the chosen one fully into view.
-    button.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
-    items.forEach((item) => {
-      item.hidden = category !== "all" && item.dataset.category !== category;
-    });
-    deal();
+    if (button && button.getAttribute("aria-pressed") !== "true") show(button.dataset.filter);
   });
+
+  showAll.addEventListener("click", () => {
+    show("all");
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: "start" });
+  });
+
+  // Links elsewhere on the page can open one category.
+  document.querySelectorAll("[data-show]").forEach((link) => {
+    link.addEventListener("click", () => show(link.dataset.show));
+  });
+
+  show("popular");
 
   if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
 

@@ -1,0 +1,379 @@
+/*-----------------------------------*\
+  Sections around the menu: special, why, reviews, delivery, newsletter.
+  Colours come from the food scenes, as on the menu cards.
+\*-----------------------------------*/
+
+:is(.why-card, .review)[data-category="burgers"] { --card: hsl(32, 100%, 59%); }
+:is(.why-card, .review)[data-category="pizzas"] { --card: hsl(9, 92%, 62%); }
+:is(.why-card, .review)[data-category="desserts"] { --card: hsl(348, 88%, 72%); }
+:is(.why-card, .review)[data-category="drinks"] { --card: hsl(74, 74%, 56%); }
+
+.block { padding: clamp(72px, 9vw, 136px) clamp(20px, 5vw, 80px); }
+
+.section-title {
+  max-width: 14ch;
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(4rem, 5vw, 7.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/*-----------------------------------*\
+  #TODAY'S SPECIAL
+\*-----------------------------------*/
+
+.special {
+  --btn: var(--night);
+  --btn-ink: var(--cream);
+  --btn-dot: var(--amber);
+  --btn-arrow: var(--night);
+  --btn-hover: hsl(22, 34%, 16%);
+  display: grid;
+  gap: 32px clamp(32px, 6vw, 112px);
+  align-items: center;
+  margin-top: 88px;
+  padding: 0 clamp(20px, 5vw, 80px) 56px;
+  background-color: var(--amber);
+  color: var(--night);
+}
+
+/* Two burgers, one in front of the other, breaking out over the top edge. */
+.special-food {
+  display: flex;
+  justify-content: center;
+  margin-top: -56px;
+}
+
+.special-food img {
+  width: min(56%, 440px);
+  height: auto;
+  object-fit: contain;
+}
+
+.special-food img:first-child {
+  align-self: flex-start;
+  margin-right: -12%;
+  transform: rotate(-6deg);
+}
+
+.special-food img:last-child {
+  position: relative;
+  margin-top: 40px;
+}
+
+.special-tag {
+  margin-bottom: 12px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.special-title {
+  max-width: 11ch;
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(4.8rem, 6.4vw, 10rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.special-deal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+  margin: 24px 0;
+}
+
+.special-price {
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(3.2rem, 3.4vw, 4.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.special-price span { font-size: 0.6em; font-weight: 600; }
+
+.special :focus-visible { outline-color: var(--night); }
+
+/*-----------------------------------*\
+  #WHY YUMCRAVE
+\*-----------------------------------*/
+
+.why-list,
+.review-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+  list-style: none;
+}
+
+.why-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 20px;
+  padding: 24px;
+  background-color: var(--card);
+  border-radius: 28px;
+  color: var(--night);
+}
+
+.why-card ion-icon {
+  grid-row: span 2;
+  width: 48px;
+  height: 48px;
+  --ionicon-stroke-width: 30px;
+}
+
+.why-card h3 {
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(2.2rem, 1.9vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.why-card p { line-height: 1.45; }
+
+/*-----------------------------------*\
+  #REVIEWS
+\*-----------------------------------*/
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+
+.sample-tag { color: var(--cream-dim); }
+
+.review {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background-color: var(--night-raised);
+  border-radius: 28px;
+}
+
+.stars {
+  width: 120px;
+  height: 24px;
+  background-color: var(--card);
+  -webkit-mask: var(--star) left center / 24px 20px repeat-x;
+  mask: var(--star) left center / 24px 20px repeat-x;
+}
+
+.review blockquote {
+  margin: 20px 0 32px;
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(2.2rem, 1.9vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.review-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  color: var(--cream-dim);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background-color: var(--card);
+  border-radius: 50%;
+  color: var(--night);
+  font-family: 'Rubik', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/*-----------------------------------*\
+  #ORDER & DELIVERY
+\*-----------------------------------*/
+
+.delivery { padding-top: 0; }
+
+.delivery-grid {
+  display: grid;
+  gap: 48px clamp(48px, 8vw, 144px);
+  margin-top: 40px;
+}
+
+.order-steps {
+  display: grid;
+  gap: 28px;
+  list-style: none;
+  counter-reset: step;
+}
+
+.order-steps li {
+  display: grid;
+  grid-template: auto 1fr / 48px 1fr;
+  column-gap: 20px;
+  counter-increment: step;
+}
+
+.order-steps li::before {
+  content: counter(step);
+  grid-row: span 2;
+  color: var(--amber);
+  font-family: 'Rubik', sans-serif;
+  font-size: 5.6rem;
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.order-steps h3 {
+  font-family: 'Rubik', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.order-steps p { color: var(--cream-dim); }
+
+.rates {
+  width: 100%;
+  border-collapse: collapse;
+  align-self: start;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.rates :is(th, td) { padding: 16px 12px 16px 0; }
+
+.rates :is(th, td):last-child { padding-right: 0; text-align: right; }
+
+.rates thead th {
+  padding-top: 0;
+  color: var(--cream-dim);
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.rates tbody tr { border-top: 1px solid var(--line); }
+
+.rates tbody th {
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(2rem, 1.8vw, 2.6rem);
+  font-weight: 700;
+}
+
+/*-----------------------------------*\
+  #NEWSLETTER
+\*-----------------------------------*/
+
+.newsletter {
+  display: grid;
+  gap: 24px clamp(48px, 8vw, 144px);
+  align-items: center;
+  padding: clamp(56px, 6vw, 96px) clamp(20px, 5vw, 80px);
+  background-color: var(--cream);
+  color: var(--night);
+  --btn: var(--night);
+  --btn-ink: var(--cream);
+  --btn-dot: var(--amber);
+  --btn-arrow: var(--night);
+  --btn-hover: hsl(22, 34%, 16%);
+}
+
+.newsletter :focus-visible { outline-color: var(--night); }
+
+.newsletter-form { margin-top: 20px; }
+
+.newsletter label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.newsletter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.newsletter input {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 22px;
+  background-color: white;
+  border: 2px solid var(--night);
+  border-radius: 100px;
+  color: var(--night);
+  font: inherit;
+}
+
+.newsletter input::placeholder { color: hsl(20, 12%, 38%); }
+
+.newsletter-note {
+  min-height: 1.6em;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+@media (min-width: 600px) {
+  .why-list { grid-template-columns: repeat(2, 1fr); }
+
+  .why-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+  }
+
+  .why-card ion-icon { margin-bottom: auto; }
+}
+
+@media (min-width: 900px) {
+
+  .special {
+    grid-template-columns: 1.1fr 1fr;
+    padding-block: 48px;
+  }
+
+  .special-food { margin-top: -112px; }
+
+  .why-list { grid-template-columns: repeat(4, 1fr); }
+
+  .review-list { grid-template-columns: repeat(3, 1fr); }
+
+  .delivery-grid,
+  .newsletter { grid-template-columns: 1fr 1fr; }
+
+}
+
+/*-----------------------------------*\
+  Privacy and terms pages
+\*-----------------------------------*/
+
+.page {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 32px clamp(20px, 5vw, 80px) 80px;
+}
+
+.page h1 { margin: 48px 0 24px; }
+
+.page h2 {
+  margin: 32px 0 6px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.page p { max-width: 65ch; color: var(--cream-dim); }
+
+.page p a { color: var(--amber); }
