@@ -558,7 +558,8 @@ body.active { overflow: hidden; }
 
 .branches-title {
   font-family: 'Rubik', sans-serif;
-  font-size: clamp(4.4rem, 6.2vw, 9.6rem);
+  font-size: min((100vw - 40px) / 6.7, clamp(4.4rem, 7vw, 9.6rem));
+  white-space: nowrap;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;

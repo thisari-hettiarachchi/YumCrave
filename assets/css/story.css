@@ -117,8 +117,9 @@
 .hero-actions .scene-btn { margin-top: 0; }
 
 [data-intro] .scene-title {
-  max-width: 10ch;
-  font-size: clamp(4.8rem, min(6.4vw, 12svh), 11rem);
+  max-width: none;
+  font-size: min((100vw - 40px) / 12, clamp(4.8rem, min(6.8vw, 12svh), 11rem));
+  white-space: nowrap;
 }
 
 [data-intro] .scene-text { margin-top: 20px; }

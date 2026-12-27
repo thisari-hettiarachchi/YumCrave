@@ -25,14 +25,16 @@
 
 .block { padding: clamp(80px, 10vw, 152px) clamp(20px, 5vw, 80px) 0; }
 
+/* Titles stay on one line. --len is about how many times wider than its font
+   size the title is, so on phones it shrinks just enough to fit. Set it anew
+   when the words change. */
 .section-title {
-  max-width: 12ch;
   font-family: 'Rubik', sans-serif;
-  font-size: clamp(4.4rem, 7vw, 9.6rem);
+  font-size: min((100vw - 40px) / var(--len, 12), clamp(4.4rem, 7vw, 9.6rem));
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.04em;
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
 /*-----------------------------------*\
@@ -57,16 +59,16 @@
 }
 
 .special-title {
-  max-width: 7ch;
-  margin: 8px 0 24px;
+  margin: 8px 0 20px;
   font-family: 'Rubik', sans-serif;
-  font-size: clamp(5.6rem, 15.5vw, 9.6rem);
+  font-size: min((100vw - 56px) / 11.7, 7.6vw, 14rem);
   font-weight: 800;
-  line-height: 0.88;
+  line-height: 0.95;
   letter-spacing: -0.04em;
+  white-space: nowrap;
 }
 
-.special .item-name { margin-bottom: 20px; }
+.special .item-name { margin-bottom: 20px; font-size: clamp(2rem, 2.1vw, 3.2rem); }
 
 .special-food {
   position: relative;
@@ -450,14 +452,7 @@
 
 .delivery-scene { position: relative; }
 
-/* Always one line, so it shrinks a little on phones. */
-.delivery-scene .section-title {
-  position: relative;
-  z-index: 1;
-  max-width: none;
-  font-size: min(11vw, clamp(4.4rem, 7vw, 9.6rem));
-  white-space: nowrap;
-}
+.delivery-scene .section-title { position: relative; z-index: 1; }
 
 .rider {
   display: block;
@@ -695,31 +690,25 @@
   .newsletter .btn-icon { display: none; }
 }
 
-@media (min-width: 640px) {
-
-  .special-title { max-width: 12ch; }
-
-}
-
 @media (min-width: 900px) {
 
   .special {
-    grid-template-columns: 1fr 1.15fr;
-    align-items: center;
+    grid-template-columns: 1fr 2fr;
+    align-items: end;
     margin-top: 112px;
     padding-block: 56px;
   }
 
-  .special-title { max-width: 7ch; font-size: clamp(6.4rem, min(9.4vw, 14svh), 15rem); }
+  .special-head { grid-column: 1 / -1; }
 
   .special-info { position: relative; z-index: 1; }
 
   .special-food {
     order: 0;
-    margin: -112px -2vw -24px 0;
+    margin: 0 0 -24px;
   }
 
-  .special-food img { width: 58%; max-width: none; }
+  .special-food img { width: min(54%, 48svh); max-width: none; }
 
   .special-price { right: 0; bottom: 0; }
 
@@ -769,7 +758,8 @@
 
   .newsletter-form { width: min(44vw, 520px); }
 
-  .newsletter .section-title { font-size: clamp(4.4rem, 6.2vw, 9.6rem); }
+  /* It has to fit between the two dishes. */
+  .newsletter .section-title { font-size: min(4.2vw, 8rem); }
 
 }
 
