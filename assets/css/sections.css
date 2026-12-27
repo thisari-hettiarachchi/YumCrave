@@ -622,29 +622,87 @@
   #NEWSLETTER
 \*-----------------------------------*/
 
+/* An open envelope. From back to front: the flap and the inside, the dishes
+   coming out, and the pocket with the words and the form. */
 .newsletter {
-  --surface: var(--cream);
-  --btn-dot: var(--amber);
+  --surface: hsl(348, 88%, 72%);
+  --inside: hsl(348, 62%, 47%);
+  --u: min(max(1vw, min(1.6vw, 5.8px)), 16px); /* everything above the pocket scales with this */
+  --rise: calc(var(--u) * 22);
+  --dip: calc(var(--u) * 9);
+  --wedge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0L46 92Q50 100 54 92L100 0z'/%3E%3C/svg%3E");
   position: relative;
-  display: grid;
-  justify-items: center;
-  margin: 104px clamp(8px, 1vw, 16px) 0;
-  padding: 0 20px 40px;
-  border-radius: clamp(32px, 4vw, 56px);
+  overflow-x: clip;
+  margin: 0 clamp(8px, 1vw, 16px);
+  padding-top: var(--rise);
+  background: none;
   text-align: center;
 }
 
-.newsletter-food {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 12px;
-  margin: -64px 0 24px;
+/* The flap */
+.newsletter::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--rise) - var(--u) * 17);
+  left: 0;
+  width: 100%;
+  height: calc(var(--u) * 17 + 3px); /* these few pixels hide the seams */
+  background-color: var(--inside);
+  -webkit-mask: var(--wedge) center / 100% 100% no-repeat;
+  mask: var(--wedge) center / 100% 100% no-repeat;
+  transform: scaleY(-1);
 }
 
-.newsletter-food img { width: auto; height: 190px; }
+.newsletter-food {
+  position: absolute;
+  top: var(--rise);
+  left: 0;
+  width: 100%;
+  height: calc(var(--dip) + 1px);
+  background-color: var(--inside);
+}
 
-.newsletter > p { max-width: 40ch; margin-top: 16px; font-size: 1.8rem; line-height: 1.45; }
+/* --x and --y: middle and top, counted from the middle of the pocket's edge */
+.newsletter-food img {
+  position: absolute;
+  top: calc(var(--u) * var(--y));
+  left: calc(50% + var(--u) * var(--x) * var(--spread, 0.68));
+  width: calc(var(--u) * var(--w));
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  rotate: var(--turn, 0deg);
+}
+
+.newsletter-food img:nth-child(1) { --x: -27; --y: -9; --w: 25; --turn: -8deg; }
+.newsletter-food img:nth-child(2) { --x: 27; --y: -9.5; --w: 21; --turn: 8deg; }
+.newsletter-food img:nth-child(3) { --x: -13; --y: -18; --w: 18; --turn: -7deg; }
+.newsletter-food img:nth-child(4) { --x: 13; --y: -20; --w: 16; --turn: 7deg; }
+.newsletter-food img:nth-child(5) { --x: 0; --y: -17; --w: 20; }
+
+.newsletter-pocket {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: calc(var(--dip) + clamp(16px, 2.4vw, 36px)) 16px clamp(32px, 4vw, 64px);
+  background: linear-gradient(var(--surface) 0 0) 0 calc(var(--dip) - 3px) / 100% 100% no-repeat;
+  border-radius: 0 0 clamp(32px, 4vw, 56px) clamp(32px, 4vw, 56px);
+}
+
+/* The pocket's edge dips in the middle. */
+.newsletter-pocket::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--dip) + 1px);
+  background-color: var(--surface);
+  -webkit-mask: linear-gradient(black 0 0), var(--wedge) center / 100% 100% no-repeat;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black 0 0), var(--wedge) center / 100% 100% no-repeat;
+  mask-composite: exclude;
+}
+
+.newsletter-pocket > p { max-width: 44ch; margin-top: 16px; font-size: 1.8rem; line-height: 1.45; text-wrap: balance; }
 
 .newsletter-form { width: min(100%, 520px); margin-top: 28px; }
 
@@ -736,30 +794,7 @@
     border-top: 4px dashed hsla(32, 100%, 59%, 0.55);
   }
 
-  .newsletter {
-    margin-top: 144px;
-    padding-block: clamp(64px, 6vw, 96px);
-  }
-
-  .newsletter-food { display: contents; }
-
-  .newsletter-food img {
-    position: absolute;
-    bottom: 32px;
-    left: 4%;
-    height: calc(100% + 32px);
-    max-width: 19%;
-    object-fit: contain;
-    object-position: center bottom;
-    rotate: -5deg;
-  }
-
-  .newsletter-food img + img { left: auto; right: 4%; max-width: 24%; rotate: 5deg; }
-
-  .newsletter-form { width: min(44vw, 520px); }
-
-  /* It has to fit between the two dishes. */
-  .newsletter .section-title { font-size: min(4.2vw, 8rem); }
+  .newsletter { --spread: 1; }
 
 }
 
@@ -801,6 +836,29 @@
     .special-food img + img { --from: 34%; --turn: 22deg; }
 
     @keyframes burger-in { from { transform: translateX(var(--from)) rotate(var(--turn)); } to { transform: none; } }
+
+    /* The flap opens, then the dishes come up out of the pocket. */
+    .newsletter { view-timeline: --letter; }
+
+    .newsletter::before, .newsletter-food img {
+      animation: flap-open linear both;
+      animation-timeline: --letter;
+      animation-range: entry 5% entry 45%;
+    }
+
+    .newsletter-food img {
+      animation-name: dish-up;
+      animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+      animation-range: entry 25% entry 85%;
+    }
+
+    .newsletter-food img:nth-child(3) { animation-range: entry 32% entry 92%; }
+    .newsletter-food img:nth-child(4) { animation-range: entry 38% entry 98%; }
+    .newsletter-food img:nth-child(5) { animation-range: entry 45% entry 105%; }
+
+    @keyframes flap-open { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+
+    @keyframes dish-up { from { transform: translateY(calc(var(--u) * 30)); } to { transform: none; } }
 
   }
 
