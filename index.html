@@ -11,7 +11,7 @@
 
     <title>YumCrave</title>
 
-    <link rel="shortcut icon" href="assets/images/Logo.png" type="image/svg+xml">
+    <link rel="icon" href="./assets/images/logo.svg" type="image/svg+xml">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
       <div class="container">
 
         <h1>
-          <a href="#home" class="logo">YumCrave</a>
+          <a href="#home" class="logo"><img src="./assets/images/logo.svg" width="64" height="64" alt="">YumCrave</a>
         </h1>
 
         <nav class="navbar" id="navbar" aria-label="Main" data-navbar>
@@ -955,32 +955,65 @@
             </div>
           </div>
 
-          <ul class="branch-list">
-            <li class="branch branch-colombo">
-              <h3 class="branch-city"><span>Colombo</span></h3>
-              <p class="branch-address">456, Main Street, Colombo</p>
-              <div class="branch-actions">
-                <a href="tel:+9412345678" class="branch-phone" aria-label="Call the Colombo branch, +94 12345678">+94 12345678</a>
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=YumCrave%2C%20456%2C%20Main%20Street%2C%20Colombo" class="btn" target="_blank" rel="noopener" aria-label="Directions to the Colombo branch on Google Maps">Directions <span class="btn-icon" aria-hidden="true"></span></a>
-              </div>
-            </li>
-            <li class="branch branch-kandy">
-              <h3 class="branch-city"><span>Kandy</span></h3>
-              <p class="branch-address">789 Hill Road, Kandy</p>
-              <div class="branch-actions">
-                <a href="tel:+9481234567" class="branch-phone" aria-label="Call the Kandy branch, +94 81234567">+94 81234567</a>
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=YumCrave%2C%20789%20Hill%20Road%2C%20Kandy" class="btn" target="_blank" rel="noopener" aria-label="Directions to the Kandy branch on Google Maps">Directions <span class="btn-icon" aria-hidden="true"></span></a>
-              </div>
-            </li>
-            <li class="branch branch-galle">
-              <h3 class="branch-city"><span>Galle</span></h3>
-              <p class="branch-address">123 Beach Avenue, Galle</p>
-              <div class="branch-actions">
-                <a href="tel:+9419876543" class="branch-phone" aria-label="Call the Galle branch, +94 19876543">+94 19876543</a>
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=YumCrave%2C%20123%20Beach%20Avenue%2C%20Galle" class="btn" target="_blank" rel="noopener" aria-label="Directions to the Galle branch on Google Maps">Directions <span class="btn-icon" aria-hidden="true"></span></a>
-              </div>
-            </li>
-          </ul>
+          <div class="branch-layout">
+            <svg class="branch-map" viewBox="-6 -4 240 412" aria-hidden="true">
+              <symbol id="yum-mark" viewBox="0 0 64 64">
+                <mask id="yum-bite">
+                  <circle cx="31" cy="33" r="30" fill="#fff"/>
+                  <circle cx="45" cy="3" r="8.5"/>
+                  <circle cx="55" cy="11" r="9"/>
+                  <circle cx="62" cy="22" r="8.5"/>
+                </mask>
+                <circle cx="31" cy="33" r="32" fill="hsl(20, 40%, 3%)"/>
+                <path fill="currentColor" mask="url(#yum-bite)" d="M0 0h64v64H0z"/>
+                <path d="M17 21l14 17 11-13.4M31 38v14" fill="none" stroke="hsl(20, 40%, 3%)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </symbol>
+              <pattern id="map-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.3"/></pattern>
+              <path class="map-land" d="M64.4 7C57.8 4.8 48 7.5 41.6 10C35.1 12.5 25.7 17.8 25.7 22C25.7 26.2 37.3 30 41.6 35C45.9 40 50.5 44.5 51.5 52C52.5 59.5 50.8 73.3 47.5 80C44.2 86.7 34 86.2 31.7 92C29.4 97.8 34 107.8 33.7 115C33.3 122.2 31.5 128 29.7 135C27.9 142 25.4 151.7 22.8 157C20.1 162.3 15.3 161.5 13.9 167C12.4 172.5 13 179.2 13.9 190C14.7 200.8 17.3 218.8 18.8 232C20.3 245.2 21.8 258.2 22.8 269C23.8 279.8 22.6 286.5 24.8 297C26.9 307.5 33.2 323.5 35.6 332C38.1 340.5 37.3 340.7 39.6 348C41.9 355.3 46 369.5 49.5 376C53 382.5 55.1 383.8 60.4 387C65.7 390.2 74.9 393.2 81.2 395C87.5 396.8 91.7 399.2 98 398C104.3 396.8 110.1 391.3 118.8 388C127.5 384.7 141.7 381.2 150.5 378C159.2 374.8 164.7 373.2 171.3 369C177.9 364.8 182 362.2 190.1 353C198.2 343.8 214 324.5 219.8 314C225.6 303.5 224.6 301 224.7 290C224.9 279 223.6 260 220.8 248C218 236 212.4 226.3 207.9 218C203.4 209.7 199 206.8 194 198C189.1 189.2 182.2 175 178.2 165C174.2 155 173.3 143.3 170.3 138C167.3 132.7 162.5 136 160.4 133C158.2 130 161.9 127.2 157.4 120C153 112.8 139.8 99.5 133.7 90C127.5 80.5 126.6 70.8 120.8 63C115 55.2 105.6 49.7 99 43C92.4 36.3 87 29 81.2 23C75.4 17 71 9.2 64.4 7z"/>
+                <g class="pin pin-colombo" transform="translate(24.8 297)">
+                  <circle class="pin-ring" r="15"/>
+                  <use href="#yum-mark" x="-15" y="-15" width="30" height="30"/>
+                  <text x="22" y="7">Colombo</text>
+                </g>
+                <g class="pin pin-kandy" transform="translate(102 261)">
+                  <circle class="pin-ring" r="15"/>
+                  <use href="#yum-mark" x="-15" y="-15" width="30" height="30"/>
+                  <text x="22" y="7">Kandy</text>
+                </g>
+                <g class="pin pin-galle" transform="translate(60.4 387)">
+                  <circle class="pin-ring" r="15"/>
+                  <use href="#yum-mark" x="-15" y="-15" width="30" height="30"/>
+                  <text x="22" y="7">Galle</text>
+                </g>
+            </svg>
+
+            <ul class="branch-list">
+              <li class="branch branch-colombo">
+                <h3 class="branch-city"><span>Colombo</span></h3>
+                <p class="branch-address">456, Main Street, Colombo</p>
+                <div class="branch-actions">
+                  <a href="tel:+9412345678" class="branch-phone" aria-label="Call the Colombo branch, +94 12345678">+94 12345678</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=YumCrave%2C%20456%2C%20Main%20Street%2C%20Colombo" class="btn" target="_blank" rel="noopener" aria-label="Directions to the Colombo branch on Google Maps">Directions <span class="btn-icon" aria-hidden="true"></span></a>
+                </div>
+              </li>
+              <li class="branch branch-kandy">
+                <h3 class="branch-city"><span>Kandy</span></h3>
+                <p class="branch-address">789 Hill Road, Kandy</p>
+                <div class="branch-actions">
+                  <a href="tel:+9481234567" class="branch-phone" aria-label="Call the Kandy branch, +94 81234567">+94 81234567</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=YumCrave%2C%20789%20Hill%20Road%2C%20Kandy" class="btn" target="_blank" rel="noopener" aria-label="Directions to the Kandy branch on Google Maps">Directions <span class="btn-icon" aria-hidden="true"></span></a>
+                </div>
+              </li>
+              <li class="branch branch-galle">
+                <h3 class="branch-city"><span>Galle</span></h3>
+                <p class="branch-address">123 Beach Avenue, Galle</p>
+                <div class="branch-actions">
+                  <a href="tel:+9419876543" class="branch-phone" aria-label="Call the Galle branch, +94 19876543">+94 19876543</a>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=YumCrave%2C%20123%20Beach%20Avenue%2C%20Galle" class="btn" target="_blank" rel="noopener" aria-label="Directions to the Galle branch on Google Maps">Directions <span class="btn-icon" aria-hidden="true"></span></a>
+                </div>
+              </li>
+            </ul>
+          </div>
         </section>
 
 

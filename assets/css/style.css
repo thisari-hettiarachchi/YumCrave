@@ -66,16 +66,38 @@ body.active { overflow: hidden; }
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
   color: var(--cream);
   font-family: 'Rubik', sans-serif;
-  font-size: 2.9rem;
+  font-size: clamp(2.1rem, 6vw, 2.8rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.045em;
   text-decoration: none;
 }
 
+.logo img {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .logo img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  .logo:hover img { transform: rotate(-20deg) scale(1.08); }
+
+}
+
 .header h1 { line-height: 1; }
+
+/* The smallest phones have no room for the full-size name and buttons. */
+@media (max-width: 345px) {
+  .header .logo { font-size: 1.7rem; }
+  .header :is(.container, .header-btn-group) { gap: 4px; }
+}
 
 .header-btn-group {
   display: flex;
@@ -488,17 +510,21 @@ body.active { overflow: hidden; }
 
 /*-----------------------------------*\
   #BRANCHES
+  A map of the island beside one card per city. Pointing at a card lights up
+  its pin.
 \*-----------------------------------*/
+
+.branches { padding: clamp(96px, 9vw, 136px) clamp(20px, 5vw, 80px) clamp(24px, 4vw, 56px); }
 
 .branches-head {
   display: grid;
   gap: 24px;
-  padding: clamp(72px, 9vw, 136px) clamp(20px, 5vw, 80px) clamp(32px, 4vw, 56px);
+  margin-bottom: clamp(32px, 4vw, 56px);
 }
 
 .branches-title {
   font-family: 'Rubik', sans-serif;
-  font-size: clamp(4rem, 5vw, 7.2rem);
+  font-size: clamp(4.4rem, 6.2vw, 9.6rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -525,33 +551,67 @@ body.active { overflow: hidden; }
   font-weight: 600;
 }
 
-.branch-list { list-style: none; }
+.branch-layout {
+  display: grid;
+  gap: 40px;
+}
+
+.branch-map {
+  display: block;
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  height: 380px;
+  overflow: visible;
+}
+
+.map-land { fill: url(#map-dots); }
+
+#map-dots { fill: hsl(26, 26%, 32%); }
+
+.pin { color: var(--band); }
+
+.pin text {
+  fill: var(--cream);
+  stroke: var(--night);
+  stroke-width: 6px;
+  paint-order: stroke;
+  font: 700 19px 'Rubik', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.pin-ring { fill: var(--band); opacity: 0; }
+
+/* Same colours as the burger, pizza and drink scenes. */
+:is(.branch, .pin):is(.branch-colombo, .pin-colombo) { --band: var(--amber); }
+:is(.branch, .pin):is(.branch-kandy, .pin-kandy) { --band: hsl(9, 92%, 62%); }
+:is(.branch, .pin):is(.branch-galle, .pin-galle) { --band: hsl(74, 74%, 56%); }
+
+.branch-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
 
 .branch {
   display: grid;
-  gap: 2px 32px;
-  padding: clamp(20px, 2.4vw, 40px) clamp(20px, 5vw, 80px);
-  margin-top: -1px; /* closes the hairline between bands */
+  gap: 4px 32px;
+  padding: clamp(24px, 2.4vw, 40px);
   background-color: var(--band);
+  border-radius: clamp(28px, 3vw, 48px);
   color: var(--night);
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
-
-/* Same colours as the burger, pizza and drink scenes. */
-.branch-colombo { --band: var(--amber); }
-.branch-kandy { --band: hsl(9, 92%, 62%); }
-.branch-galle { --band: hsl(74, 74%, 56%); }
 
 .branch-city {
   overflow: hidden;
   overflow: clip;
   margin-left: -0.05em;
-  padding-bottom: 0.12em;
+  padding-bottom: 0.2em;
   font-family: 'Rubik', sans-serif;
-  font-size: clamp(7.2rem, 15vw, 24rem);
+  font-size: clamp(5.6rem, 17vw, 9.6rem);
   font-weight: 800;
   line-height: 0.95;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
 }
 
 .branch-city span { display: block; }
@@ -560,6 +620,7 @@ body.active { overflow: hidden; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 12px 24px;
   margin-top: 12px;
 }
@@ -576,15 +637,48 @@ body.active { overflow: hidden; }
   padding-block: 8px;
   color: inherit;
   font-family: 'Rubik', sans-serif;
-  font-size: clamp(2rem, 2vw, 3rem);
+  font-size: clamp(2rem, 1.8vw, 2.8rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   text-decoration: none;
 }
 
 .branch-phone:hover { text-decoration: underline; }
 
 .branch :focus-visible { outline-color: var(--night); }
+
+/* The pin of the card in use grows, and the others step back. */
+@media (hover: hover) {
+
+  .pin use, .pin text { transition: opacity 0.3s ease, scale 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  .branch-layout:has(.branch:is(:hover, :focus-within)) .pin { --lit: 0.35; }
+
+  .branch-layout:has(.branch-colombo:is(:hover, :focus-within)) .pin-colombo,
+  .branch-layout:has(.branch-kandy:is(:hover, :focus-within)) .pin-kandy,
+  .branch-layout:has(.branch-galle:is(:hover, :focus-within)) .pin-galle { --lit: 1; --grow: 1.35; }
+
+  .pin :is(use, text) { opacity: var(--lit, 1); }
+
+  .pin use { scale: var(--grow, 1); }
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .pin-ring { animation: pin-pulse 2.8s ease-out infinite; }
+
+  .pin-kandy .pin-ring { animation-delay: 0.9s; }
+
+  .pin-galle .pin-ring { animation-delay: 1.8s; }
+
+  @keyframes pin-pulse {
+    from { transform: none; opacity: 0.55; }
+    70%, to { transform: scale(2.3); opacity: 0; }
+  }
+
+}
 
 /*-----------------------------------*\
   #FOOTER
@@ -835,21 +929,19 @@ html { scrollbar-color: var(--amber) var(--night); }
   }
 
   .branch {
-    grid-template-columns: 1fr clamp(230px, 24vw, 420px);
+    grid-template-columns: 1fr 220px;
     align-items: end;
   }
 
   .branch-city {
     grid-row: span 2;
-    font-size: clamp(7.2rem, 13.5vw, 24rem);
+    font-size: 9rem;
   }
-
-  .branch-address { align-self: end; }
 
   .branch-actions {
     flex-direction: column;
     align-items: flex-start;
-    margin: 0 0 clamp(12px, 2vw, 32px);
+    margin: 0;
   }
 
   .footer-bar { padding: 24px 100px 40px clamp(20px, 5vw, 80px); }
@@ -861,6 +953,16 @@ html { scrollbar-color: var(--amber) var(--night); }
 }
 
 @media (min-width: 992px) {
+
+  .branch-layout {
+    grid-template-columns: 1fr 1.7fr;
+    gap: clamp(24px, 4vw, 72px);
+    align-items: center;
+  }
+
+  .branch-map { height: clamp(480px, 46vw, 760px); }
+
+  .branch-city { font-size: clamp(5.6rem, calc(11.5vw - 5.8rem), 14rem); }
 
   .nav-toggle-btn { display: none; }
 
@@ -916,5 +1018,4 @@ html { scrollbar-color: var(--amber) var(--night); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .branch { transition: none; }
 }

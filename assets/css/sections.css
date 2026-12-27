@@ -454,6 +454,7 @@
 
 .newsletter input {
   flex: 1;
+  width: 0; /* its default width would push the page wider on tiny phones */
   min-width: 0;
   padding: 0 8px 0 20px;
   background: none;
