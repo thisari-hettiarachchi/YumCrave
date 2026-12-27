@@ -1,6 +1,6 @@
 /**
- * cart: remembers dishes on this device. There is no online checkout, so the
- * panel ends with calling a branch.
+ * cart: remembers dishes on this device. Choosing a branch and placing the
+ * order is a demo: it shows how it would look, but sends nothing.
  */
 
 (function () {
@@ -18,6 +18,10 @@
   const empty = cart.querySelector("[data-cart-empty]");
   const foot = cart.querySelector("[data-cart-foot]");
   const total = cart.querySelector("[data-cart-total]");
+  const hint = cart.querySelector("[data-cart-hint]");
+  const title = cart.querySelector("[data-cart-title]");
+  const done = cart.querySelector("[data-cart-done]");
+  const rider = done.querySelector("video");
 
   // Names, prices and pictures always come from the page, never from storage.
   const dishes = new Map([...document.querySelectorAll("[data-id][data-price]")].map((el) => [el.dataset.id, {
@@ -27,9 +31,19 @@
     image: el.querySelector("img").getAttribute("src")
   }]));
 
+  // Times and charges come from the Order & Delivery tickets.
+  const ticket = (name) => {
+    const el = document.querySelector(`.ticket-${name}`);
+    return {
+      time: el.querySelector(".ticket-time").lastChild.data.trim(),
+      charge: Number(el.querySelector("strong").textContent.replace(/\D/g, "")) // "Free" is 0
+    };
+  };
+
   const money = (amount) => `Rs. ${amount.toLocaleString("en-US")}`;
   const lines = new Map();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let ordered = false; // the panel is showing a placed order
   let inAir = 0; // dishes still on their way to the cart button
 
   try {
@@ -77,23 +91,44 @@
     });
 
     list.replaceChildren(...[...lines].map(([id, amount]) => row(id, amount)));
-    empty.hidden = pieces > 0;
+    title.textContent = ordered ? "Thank You!" : "Your Cart";
+    done.hidden = !ordered;
+    empty.hidden = pieces > 0 || ordered;
     foot.hidden = pieces === 0;
     list.hidden = pieces === 0;
+    const branch = foot.elements.branch.value;
+    const pickup = foot.elements.way.value === "pickup";
+    const { time, charge } = ticket(pickup ? "pickup" : branch || "colombo");
+    if (branch || pickup) sum += charge;
+    if (pickup) hint.textContent = `Free, ready in ${time}`;
+    else hint.textContent = branch ? `Delivery ${money(charge)}, ${time}` : "Delivery charge depends on the branch";
     total.textContent = money(sum);
     showCount();
     openButton.setAttribute("aria-label", pieces ? `Open cart, ${pieces} ${pieces === 1 ? "item" : "items"}` : "Open cart, empty");
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(lines)));
+    } catch (error) {
+      // The cart still works until the page is closed.
+    }
+  }
+
+  function openCart() {
+    if (cart.open) return;
+    if (ordered) {
+      ordered = false;
+      render();
+    }
+    cart.showModal();
   }
 
   function change(id, step) {
     const amount = Math.min(MAX, (lines.get(id) || 0) + step);
     if (amount > 0) lines.set(id, amount);
     else lines.delete(id);
-    try {
-      localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(lines)));
-    } catch (error) {
-      // The cart still works until the page is closed.
-    }
+    save();
     render();
     status.textContent = `${dishes.get(id).name}: ${Math.max(0, amount)} in cart`;
   }
@@ -112,7 +147,7 @@
     change(id, 1);
     say(add, "Added", "is-added");
     flight.then(() => {
-      if (dish.matches(".special") && !cart.open) cart.showModal();
+      if (dish.matches(".special")) openCart();
     });
   });
 
@@ -206,7 +241,43 @@
     (again || cart.querySelector("button[data-cart-close]")).focus();
   });
 
-  openButton.addEventListener("click", () => cart.showModal());
+  foot.addEventListener("change", render);
+
+  foot.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const branch = foot.elements.branch.value;
+    if (!branch) {
+      hint.textContent = "Choose a branch first.";
+      foot.elements.branch[0].focus();
+      return;
+    }
+
+    const pickup = foot.elements.way.value === "pickup";
+    const name = document.querySelector(`.branch-${branch} .branch-city`).textContent;
+    const pieces = [...lines.values()].reduce((sum, amount) => sum + amount, 0);
+    const fill = (key, text) => { done.querySelector(`[data-done-${key}]`).textContent = text; };
+
+    fill("number", `Demo order YC-${Math.floor(1000 + Math.random() * 9000)}`);
+    fill("where", pickup ? `Pickup in ${name}` : `Delivery in ${name}`);
+    fill("time", ticket(pickup ? "pickup" : branch).time);
+    fill("items", `${pieces} ${pieces === 1 ? "item" : "items"}`);
+    fill("total", total.textContent);
+    done.dataset.branch = branch;
+    done.classList.toggle("is-pickup", pickup);
+
+    lines.clear();
+    save();
+    ordered = true;
+    render();
+    title.focus();
+    status.textContent = "Demo order placed";
+    if (!pickup && !reduceMotion.matches) {
+      rider.currentTime = 0;
+      rider.play().catch(() => {}); // the still shows the rider too
+    }
+  });
+
+  openButton.addEventListener("click", openCart);
   cart.addEventListener("click", (event) => {
     if (event.target === cart) {
       const { left, right, top, bottom } = cart.getBoundingClientRect();

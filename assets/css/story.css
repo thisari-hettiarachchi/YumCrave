@@ -48,7 +48,8 @@
 }
 
 .scene-video,
-.scene-front {
+.scene-front,
+.scene-served {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -79,6 +80,10 @@
   letter-spacing: -0.04em;
   white-space: nowrap;
 }
+
+/* Only the scroll-driven story starts with the finished burger. */
+.story:not(.is-live) .scene-served,
+.scene-served[hidden] { display: none; }
 
 .scene-body {
   display: grid;
@@ -209,7 +214,7 @@
 
 .is-live .scene-media { flex: none; }
 
-.is-live :is(.scene-video, .scene-front) {
+.is-live :is(.scene-video, .scene-front, .scene-served) {
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 88%, transparent);
   mask-image: linear-gradient(to bottom, transparent, black 10%, black 88%, transparent);
 }
@@ -238,6 +243,18 @@
 
 /* A tall glass would hide the name on phones, so move it to the right. */
 .is-live .scene-drink :is(.scene-video, .scene-front) { object-position: 58% center; }
+
+/*
+  Until the visitor scrolls, the finished burger is on the plate.
+  story.js raises --lift from 0 to 1 to clear it before the clip builds it.
+  Its picture is burger.webp with the burger 20% larger on the same plate.
+*/
+.is-live .scene-served {
+  opacity: calc(1 - var(--lift, 0));
+  animation: burger-served 0.9s 0.4s ease-out backwards;
+}
+
+@keyframes burger-served { from { opacity: 0; } }
 
 /* Title, ingredient names and dish details share one spot and take turns. */
 .is-live .scene-body { padding-block: 8px 24px; }
@@ -292,13 +309,15 @@
   padding: 0 clamp(20px, 5vw, 80px);
   visibility: hidden;
   opacity: 0;
-  transition: opacity 0.3s ease, visibility 0s 0.3s;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
 }
 
-.in-story .is-live .dish-rail {
+.in-story .is-live.is-started .dish-rail {
   visibility: visible;
   opacity: 1;
-  transition: opacity 0.3s ease;
+  transform: none;
+  transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dish-rail a {
@@ -349,7 +368,7 @@
     inset: 0;
   }
 
-  .is-live .scene :is(.scene-video, .scene-front) {
+  .is-live .scene :is(.scene-video, .scene-front, .scene-served) {
     width: calc(var(--frame-h) * 16 / 9);
     clip-path: inset(0 0 0 3%); /* hides a hairline browsers leave at the masked edge */
     -webkit-mask-image: linear-gradient(to right, transparent 4%, hsla(0, 0%, 0%, 0.12) 7%, hsla(0, 0%, 0%, 0.55) 16%, black 27%), linear-gradient(to bottom, transparent, black 9%);
@@ -368,6 +387,22 @@
   }
 
   .is-live .scene-body > * { align-self: center; }
+
+  /*
+    One word per line, filling the space beside the burger.
+    Width: "Delicious." is 4.65em wide and the burger covers the last 0.924 of
+    a clip height. Height: what the header, status, buttons and rail leave.
+  */
+  .is-live [data-intro] .scene-title {
+    width: min-content;
+    font-size: min(
+      (100vw - 40px - clamp(20px, 5vw, 80px) - var(--frame-h) * 0.924) / 4.65,
+      max(12svh, (87svh - 250px) / 2.76)
+    );
+    white-space: normal;
+  }
+
+  .is-live .hero-actions { flex-wrap: nowrap; white-space: nowrap; }
 
   .is-live .scene-body > [data-details] { align-self: end; }
 

@@ -13,6 +13,7 @@
 
   const BUILD_END = 0.78; // share of the scene used to build the dish
   const CATCH_UP = 11;    // how fast the clip catches up with the scroll, per second
+  const CLEAR_END = 0.07; // share of the opening scene used to clear the plate
   const FADE = 0.6;       // scene dissolve in screens, same as --fade in story.css
 
   const clamp = (value) => Math.min(1, Math.max(0, value));
@@ -31,6 +32,7 @@
       fadeIn: i > 0 ? FADE : 0,
       fadeOut: i < all.length - 1 ? FADE : 0,
       intro: el.querySelector("[data-intro]"),
+      served: el.querySelector("[data-served]"),
       stepList: el.querySelector("[data-steps]"),
       steps: [...el.querySelectorAll("[data-at]")],
       details: el.querySelector("[data-details]"),
@@ -119,6 +121,14 @@
     scene.stage.style.visibility = opacity > 0 ? "visible" : "hidden";
 
     if (rect.bottom < 0 || rect.top > screen) return false;
+
+    // The finished burger fades with the scroll, before the clip starts to build.
+    if (scene.served) {
+      const lift = clamp(progress / CLEAR_END);
+      scene.served.style.setProperty("--lift", lift.toFixed(3));
+      scene.served.hidden = lift === 1;
+    }
+
     const buildStart = scene.intro ? 0.08 : 0;
     const build = clamp((progress - buildStart) / (BUILD_END - buildStart));
 
@@ -154,6 +164,8 @@
 
     const inStory = story.getBoundingClientRect().bottom > window.innerHeight * 0.9;
     document.body.classList.toggle("in-story", inStory);
+    // The dish rail stays away until the visitor starts to scroll.
+    story.classList.toggle("is-started", window.scrollY > 10);
 
     const busy = scenes.map((scene) => updateScene(scene, ease)).some(Boolean);
     if (busy) requestAnimationFrame(tick);

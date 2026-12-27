@@ -97,13 +97,13 @@
                   data-src="./assets/media/burger.mp4"></video>
                 <h2 class="scene-name"><span>Burgers</span></h2>
                 <img class="scene-front" src="./assets/media/burger-front.webp" width="1280" height="720" loading="lazy" alt="">
+                <img class="scene-served" src="./assets/media/burger-large.webp" width="1280" height="720" loading="lazy" alt="" data-served>
               </div>
 
               <div class="scene-body">
                 <div data-intro>
                   <p class="delivery-status" data-delivery-status hidden></p>
                   <h2 class="scene-title">Cravings Made Delicious.</h2>
-                  <p class="scene-text">Burgers, pizza, pasta, desserts and cold drinks, made fresh in Colombo, Kandy and Galle.</p>
                   <div class="hero-actions">
                     <a href="#menu-items" class="btn scene-btn">Order Now <span class="btn-icon" aria-hidden="true"></span></a>
                     <a href="#food-menu" class="btn btn-quiet">Explore Menu</a>
@@ -988,7 +988,7 @@
 
           <ol class="order-steps">
             <li><h3>Fill your cart</h3><p>Add the dishes you want and set how many.</p></li>
-            <li><h3>Call your branch</h3><p>Ring the nearest branch and read them your cart.</p></li>
+            <li><h3>Pick your branch</h3><p>Choose Colombo, Kandy or Galle in your cart.</p></li>
             <li><h3>Delivery or pickup</h3><p>Wait at home, or collect it from the counter for free.</p></li>
           </ol>
         </section>
@@ -1163,7 +1163,7 @@
 
         <dialog class="cart" aria-labelledby="cart-title" data-cart>
           <div class="cart-head">
-            <h2 id="cart-title">Your Cart</h2>
+            <h2 id="cart-title" tabindex="-1" data-cart-title>Your Cart</h2>
             <button type="button" class="cart-close" aria-label="Close cart" data-cart-close><ion-icon name="close-outline"></ion-icon></button>
           </div>
           <div class="cart-empty" data-cart-empty>
@@ -1173,10 +1173,37 @@
             <a href="#menu-items" class="btn" data-cart-close>See the Menu <span class="btn-icon" aria-hidden="true"></span></a>
           </div>
           <ul class="cart-list" data-cart-list></ul>
-          <div class="cart-foot" data-cart-foot>
+          <!-- A demo: cart.js shows the order as placed but sends nothing. -->
+          <form class="cart-foot" novalidate data-cart-foot>
+            <fieldset class="cart-pick">
+              <legend>Choose a branch</legend>
+              <div>
+                <label><input type="radio" name="branch" value="colombo"> Colombo</label>
+                <label><input type="radio" name="branch" value="kandy"> Kandy</label>
+                <label><input type="radio" name="branch" value="galle"> Galle</label>
+              </div>
+            </fieldset>
+            <fieldset class="cart-pick">
+              <legend class="sr-only">Delivery or pickup</legend>
+              <div>
+                <label><input type="radio" name="way" value="delivery" checked> Delivery</label>
+                <label><input type="radio" name="way" value="pickup"> Pickup</label>
+              </div>
+            </fieldset>
+            <p class="cart-hint" role="status" data-cart-hint></p>
             <p class="cart-total">Total <strong data-cart-total></strong></p>
-            <p class="cart-hint">Delivery charge not included. Call a branch to place your order.</p>
-            <a href="#contact-us" class="btn" data-cart-close>Call a Branch <span class="btn-icon" aria-hidden="true"></span></a>
+            <button class="btn">Place Demo Order <span class="btn-icon" aria-hidden="true"></span></button>
+          </form>
+          <div class="cart-done" data-cart-done hidden>
+            <video src="./assets/media/rider.mp4" poster="./assets/media/rider.webp" width="1280" height="800" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <img src="./assets/media/menu-burger-platter.webp" width="700" height="480" loading="lazy" alt="">
+            <div class="cart-slip">
+              <p data-done-number></p>
+              <h3 data-done-where></h3>
+              <p class="cart-slip-time" data-done-time></p>
+              <p class="cart-slip-foot"><span data-done-items></span> <strong data-done-total></strong></p>
+            </div>
+            <button type="button" class="btn" data-cart-close>Back to the Menu <span class="btn-icon" aria-hidden="true"></span></button>
           </div>
         </dialog>
 
