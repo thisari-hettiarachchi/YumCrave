@@ -12,6 +12,7 @@
 
   const stage = section.querySelector("[data-table-stage]");
   const track = section.querySelector("[data-table-track]");
+  const PACE = 1.4; // pixels of table for every pixel scrolled
   const CATCH_UP = 9; // how fast the table catches up with the scroll, per second
 
   let travel = 0;
@@ -23,7 +24,7 @@
 
   function measure() {
     travel = Math.max(0, track.offsetWidth - stage.clientWidth);
-    section.style.height = `${stage.offsetHeight + travel}px`;
+    section.style.height = `${stage.offsetHeight + travel / PACE}px`;
     start();
   }
 
@@ -32,7 +33,7 @@
     lastTick = now;
 
     const rect = section.getBoundingClientRect();
-    const target = Math.min(travel, Math.max(0, -rect.top));
+    const target = Math.min(travel, Math.max(0, -rect.top * PACE));
     position += (target - position) * (1 - Math.exp(-CATCH_UP * seconds));
     if (Math.abs(target - position) < 0.3) position = target;
 
@@ -49,12 +50,6 @@
     lastTick = performance.now();
     requestAnimationFrame(tick);
   }
-
-  // Keyboard users can tab to the button at the far end of the table.
-  track.addEventListener("focusin", (event) => {
-    if (!event.target.matches(":focus-visible")) return;
-    window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top + travel });
-  });
 
   window.addEventListener("scroll", start, { passive: true });
   window.addEventListener("resize", measure);
