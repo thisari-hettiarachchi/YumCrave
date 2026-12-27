@@ -862,34 +862,59 @@
         <section class="block reviews" id="reviews">
           <div class="section-head">
             <h2 class="section-title">What Customers Say</h2>
-            <p class="sample-tag">Sample reviews</p>
+            <div class="review-tools">
+              <p class="sample-tag">Sample reviews</p>
+              <button type="button" class="review-pause" aria-label="Pause the reviews" data-review-pause hidden>
+                <ion-icon name="pause" aria-hidden="true"></ion-icon>
+              </button>
+            </div>
           </div>
-          <ul class="review-list">
-            <li class="review" data-category="burgers">
-              <div class="bubble">
-                <img src="./assets/media/menu-bbq-chicken-burger.webp" width="658" height="644" loading="lazy" alt="">
-                <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
-                <blockquote>The burgers are amazing! Fresh, juicy and absolutely delicious.</blockquote>
-              </div>
-              <p class="review-name"><span class="avatar" aria-hidden="true">C</span> Colombo customer</p>
-            </li>
-            <li class="review" data-category="pizzas">
-              <div class="bubble">
-                <img src="./assets/media/menu-margherita-pizza.webp" width="700" height="410" loading="lazy" alt="">
-                <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
-                <blockquote>The pizza arrived hot and the cheese was still stretching.</blockquote>
-              </div>
-              <p class="review-name"><span class="avatar" aria-hidden="true">K</span> Kandy customer</p>
-            </li>
-            <li class="review" data-category="desserts">
-              <div class="bubble">
-                <img src="./assets/media/menu-berry-macaron.webp" width="506" height="616" loading="lazy" alt="">
-                <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
-                <blockquote>We came for pasta and stayed for the berry macaron.</blockquote>
-              </div>
-              <p class="review-name"><span class="avatar" aria-hidden="true">G</span> Galle customer</p>
-            </li>
-          </ul>
+          <div class="review-strip" data-reviews>
+            <div class="review-track" data-review-track>
+              <ul class="review-list">
+                <li class="review" data-category="burgers">
+                  <div class="bubble">
+                    <img src="./assets/media/menu-bbq-chicken-burger.webp" width="658" height="644" loading="lazy" alt="">
+                    <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
+                    <blockquote>The burgers are amazing! Fresh, juicy and absolutely delicious.</blockquote>
+                  </div>
+                  <p class="review-name"><span class="avatar" aria-hidden="true">C</span> Colombo customer</p>
+                </li>
+                <li class="review" data-category="pizzas">
+                  <div class="bubble">
+                    <img src="./assets/media/menu-margherita-pizza.webp" width="700" height="410" loading="lazy" alt="">
+                    <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
+                    <blockquote>The pizza arrived hot and the cheese was still stretching.</blockquote>
+                  </div>
+                  <p class="review-name"><span class="avatar" aria-hidden="true">K</span> Kandy customer</p>
+                </li>
+                <li class="review" data-category="desserts">
+                  <div class="bubble">
+                    <img src="./assets/media/menu-berry-macaron.webp" width="506" height="616" loading="lazy" alt="">
+                    <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
+                    <blockquote>We came for pasta and stayed for the berry macaron.</blockquote>
+                  </div>
+                  <p class="review-name"><span class="avatar" aria-hidden="true">G</span> Galle customer</p>
+                </li>
+                <li class="review" data-category="pastas">
+                  <div class="bubble">
+                    <img src="./assets/media/menu-spaghetti-pomodoro.webp" width="720" height="381" loading="lazy" alt="">
+                    <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
+                    <blockquote>Rich tomato sauce and pasta with a proper bite. My weekly order.</blockquote>
+                  </div>
+                  <p class="review-name"><span class="avatar" aria-hidden="true">C</span> Colombo customer</p>
+                </li>
+                <li class="review" data-category="drinks">
+                  <div class="bubble">
+                    <img src="./assets/media/menu-mint-lime-mojito.webp" width="576" height="881" loading="lazy" alt="">
+                    <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
+                    <blockquote>The mint lime mojito is the best thing on a hot afternoon.</blockquote>
+                  </div>
+                  <p class="review-name"><span class="avatar" aria-hidden="true">G</span> Galle customer</p>
+                </li>
+              </ul>
+            </div>
+          </div>
         </section>
 
 
@@ -1143,6 +1168,7 @@
         <script src="./assets/js/script.js" defer></script>
         <script src="./assets/js/story.js" defer></script>
         <script src="./assets/js/about.js" defer></script>
+        <script src="./assets/js/reviews.js" defer></script>
         <script src="./assets/js/menu.js" defer></script>
         <script src="./assets/js/cart.js" defer></script>
         <script src="./assets/js/search.js" defer></script>

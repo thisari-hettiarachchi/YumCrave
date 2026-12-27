@@ -176,6 +176,8 @@
 
 /*-----------------------------------*\
   #REVIEWS
+  One row that keeps moving to the left. reviews.js adds the movement; without
+  it the row can be swiped sideways.
 \*-----------------------------------*/
 
 .section-head {
@@ -188,12 +190,59 @@
 
 .sample-tag { color: var(--cream-dim); }
 
-.review-list {
+.review-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.review-pause {
   display: grid;
-  gap: 72px 20px;
-  margin-top: 112px;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background-color: hsla(30, 60%, 91%, 0.12);
+  border: 0;
+  border-radius: 50%;
+  color: var(--cream);
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.review-pause[hidden] { display: none; }
+
+.review-pause:hover { background-color: var(--amber); color: var(--night); }
+
+/* Reaches both edges of the screen. The room above is for the dishes. */
+.review-strip {
+  --page: clamp(20px, 5vw, 80px);
+  margin-inline: calc(var(--page) * -1);
+  padding: 112px 0 8px var(--page);
+  overflow-x: auto;
+}
+
+.review-strip.is-live {
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y;
+}
+
+.review-track {
+  display: flex;
+  width: max-content;
+}
+
+.review-list {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: 20px;
+  padding-right: 20px; /* the same gap before the next round */
   list-style: none;
 }
+
+.review { width: clamp(280px, 30vw, 560px); }
 
 /* What someone said, with the dish they had sitting on top. */
 .bubble {
@@ -213,6 +262,14 @@
   height: 148px;
   object-fit: contain;
   object-position: right bottom;
+}
+
+/* On narrow cards the dish sits higher, clear of the stars. */
+@media (max-width: 1199px) {
+  .bubble img {
+    bottom: calc(100% - 28px);
+    height: 132px;
+  }
 }
 
 .stars {
@@ -530,9 +587,7 @@
 
   .special-price { right: 0; bottom: 0; }
 
-  .review-list { grid-template-columns: repeat(3, 1fr); align-items: start; }
-
-  .review:nth-child(2) { margin-top: 64px; }
+  .review:nth-child(even) { margin-top: 64px; }
 
   .delivery-grid { grid-template-columns: 1fr 1fr; }
 
