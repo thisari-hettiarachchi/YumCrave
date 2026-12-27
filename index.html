@@ -1090,11 +1090,16 @@
             <h2 id="cart-title">Your Cart</h2>
             <button type="button" class="cart-close" aria-label="Close cart" data-cart-close><ion-icon name="close-outline"></ion-icon></button>
           </div>
-          <p class="cart-empty" data-cart-empty>Nothing here yet. Add a dish from the menu.</p>
+          <div class="cart-empty" data-cart-empty>
+            <img src="./assets/media/menu-burger-platter.webp" width="700" height="480" loading="lazy" alt="">
+            <h3>Nothing here yet</h3>
+            <p>Add a dish from the menu and it shows up here.</p>
+            <a href="#menu-items" class="btn" data-cart-close>See the Menu <span class="btn-icon" aria-hidden="true"></span></a>
+          </div>
           <ul class="cart-list" data-cart-list></ul>
           <div class="cart-foot" data-cart-foot>
             <p class="cart-total">Total <strong data-cart-total></strong></p>
-            <p>Delivery charge not included. Call a branch to place your order.</p>
+            <p class="cart-hint">Delivery charge not included. Call a branch to place your order.</p>
             <a href="#contact-us" class="btn" data-cart-close>Call a Branch <span class="btn-icon" aria-hidden="true"></span></a>
           </div>
         </dialog>

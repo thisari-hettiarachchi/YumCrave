@@ -23,6 +23,7 @@
   const dishes = new Map([...document.querySelectorAll("[data-id][data-price]")].map((el) => [el.dataset.id, {
     name: el.querySelector(".item-name").textContent,
     price: Number(el.dataset.price),
+    category: el.dataset.category || "burgers", // gives the row its colour
     image: el.querySelector("img").getAttribute("src")
   }]));
 
@@ -42,14 +43,16 @@
     const item = document.createElement("li");
     item.className = "cart-item";
     item.dataset.line = id;
-    item.innerHTML = `<img alt=""><h3></h3>
-      <div class="cart-qty"><button type="button" data-step="-1">&minus;</button><span></span><button type="button" data-step="1">+</button></div><p></p>`;
+    item.dataset.category = dish.category;
+    item.innerHTML = `<div class="cart-dish"><img alt=""></div><h3></h3><p></p>
+      <div class="cart-qty"><button type="button" data-step="-1"><ion-icon aria-hidden="true"></ion-icon></button><span></span><button type="button" data-step="1"><ion-icon name="add-outline" aria-hidden="true"></ion-icon></button></div>`;
     item.querySelector("img").src = dish.image;
     item.querySelector("h3").textContent = dish.name;
     item.querySelector("span").textContent = amount;
     item.querySelector("p").textContent = money(dish.price * amount);
     const [less, more] = item.querySelectorAll("button");
-    less.setAttribute("aria-label", `One less ${dish.name}`);
+    less.setAttribute("aria-label", amount > 1 ? `One less ${dish.name}` : `Remove ${dish.name}`);
+    less.firstElementChild.setAttribute("name", amount > 1 ? "remove-outline" : "trash-outline");
     more.setAttribute("aria-label", `One more ${dish.name}`);
     more.disabled = amount >= MAX;
     return item;
@@ -66,6 +69,7 @@
     list.replaceChildren(...[...lines].map(([id, amount]) => row(id, amount)));
     empty.hidden = pieces > 0;
     foot.hidden = pieces === 0;
+    list.hidden = pieces === 0;
     total.textContent = money(sum);
     count.hidden = pieces === 0;
     count.textContent = pieces;
@@ -109,8 +113,9 @@
   openButton.addEventListener("click", () => cart.showModal());
   cart.addEventListener("click", (event) => {
     if (event.target === cart) {
-      const { left } = cart.getBoundingClientRect();
-      if (event.clientX < left) cart.close();
+      const { left, right, top, bottom } = cart.getBoundingClientRect();
+      const inside = event.clientX >= left && event.clientX <= right && event.clientY >= top && event.clientY <= bottom;
+      if (!inside) cart.close();
     } else if (event.target.closest("[data-cart-close]")) cart.close();
   });
 
