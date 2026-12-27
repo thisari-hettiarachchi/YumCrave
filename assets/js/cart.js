@@ -29,6 +29,8 @@
 
   const money = (amount) => `Rs. ${amount.toLocaleString("en-US")}`;
   const lines = new Map();
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let inAir = 0; // dishes still on their way to the cart button
 
   try {
     Object.entries(JSON.parse(localStorage.getItem(KEY)) || {}).forEach(([id, amount]) => {
@@ -58,6 +60,14 @@
     return item;
   }
 
+  // The number on the button only counts dishes that have landed.
+  function showCount() {
+    const pieces = [...lines.values()].reduce((sum, amount) => sum + amount, 0);
+    const landed = Math.max(0, pieces - inAir);
+    count.hidden = landed === 0;
+    count.textContent = landed;
+  }
+
   function render() {
     let pieces = 0;
     let sum = 0;
@@ -71,8 +81,7 @@
     foot.hidden = pieces === 0;
     list.hidden = pieces === 0;
     total.textContent = money(sum);
-    count.hidden = pieces === 0;
-    count.textContent = pieces;
+    showCount();
     openButton.setAttribute("aria-label", pieces ? `Open cart, ${pieces} ${pieces === 1 ? "item" : "items"}` : "Open cart, empty");
   }
 
@@ -92,12 +101,99 @@
   document.addEventListener("click", (event) => {
     const add = event.target.closest("[data-add]");
     if (!add) return;
-    change(add.closest("[data-id]").dataset.id, 1);
-    count.classList.remove("is-bumped");
-    void count.offsetWidth; // restarts the animation
-    count.classList.add("is-bumped");
-    if (add.closest(".special")) cart.showModal();
+    const dish = add.closest("[data-id]");
+    const { id } = dish.dataset;
+    if (lines.get(id) >= MAX) {
+      say(add, `Max ${MAX}`);
+      return;
+    }
+
+    const flight = fly(dish);
+    change(id, 1);
+    say(add, "Added", "is-added");
+    flight.then(() => {
+      if (dish.matches(".special") && !cart.open) cart.showModal();
+    });
   });
+
+  // Shows a word on the button for a moment, without changing its width.
+  const words = new WeakMap();
+  function say(button, word, state) {
+    const text = button.firstChild;
+    const before = words.get(button);
+    if (before) clearTimeout(before.timer);
+    else button.style.minWidth = `${button.offsetWidth}px`;
+    const label = before ? before.label : text.data;
+    text.data = `${word} `;
+    button.classList.toggle("is-added", state === "is-added");
+    words.set(button, {
+      label,
+      timer: setTimeout(() => {
+        text.data = label;
+        button.style.minWidth = "";
+        button.classList.remove("is-added");
+        words.delete(button);
+      }, 1500)
+    });
+  }
+
+  // Throws a copy of the dish into the cart button. Resolves when it lands.
+  async function fly(dish) {
+    if (reduceMotion.matches || !dish.animate) return;
+    inAir += 1;
+    const color = getComputedStyle(dish).getPropertyValue("--card") || getComputedStyle(dish).backgroundColor;
+    const pictures = [...dish.querySelectorAll("img")];
+    try {
+      await Promise.all(pictures.map((picture, i) => throwPicture(picture, i * 110)));
+    } catch (error) {
+      // The flight was cut short; the dish is in the cart all the same.
+    }
+    inAir -= 1;
+    showCount();
+    openButton.style.setProperty("--ring", color);
+    openButton.classList.remove("is-catching");
+    void openButton.offsetWidth; // restarts the animation
+    openButton.classList.add("is-catching");
+  }
+
+  function throwPicture(picture, delay) {
+    const from = picture.getBoundingClientRect();
+    const to = openButton.getBoundingClientRect();
+    const x = to.left + to.width / 2 - from.left - from.width / 2;
+    const y = to.top + to.height / 2 - from.top - from.height / 2;
+    const small = 36 / Math.max(from.width, from.height);
+    const lift = Math.min(90, from.height * 0.4);
+    const spin = x < 0 ? -1 : 1;
+
+    // The outer box moves sideways and the picture up, each at its own pace.
+    // Together that makes a curve.
+    const box = document.createElement("div");
+    const copy = picture.cloneNode();
+    box.className = "cart-flight";
+    box.setAttribute("aria-hidden", "true");
+    copy.removeAttribute("loading");
+    Object.assign(box.style, { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px` });
+    box.append(copy);
+    document.body.append(box);
+
+    const timing = { duration: 850, delay, fill: "both" };
+    box.animate([
+      { transform: "none", easing: "cubic-bezier(0.5, 0, 0.75, 0.6)" },
+      { transform: `translateX(${x}px)` }
+    ], timing);
+    const flight = copy.animate([
+      { transform: "none", easing: "cubic-bezier(0.2, 0.7, 0.4, 1)" },
+      { offset: 0.3, transform: `translateY(${-lift}px) rotate(${spin * -14}deg) scale(0.86)`, easing: "cubic-bezier(0.5, 0, 0.6, 1)" },
+      { transform: `translateY(${y}px) rotate(${spin * 50}deg) scale(${small})` }
+    ], timing);
+
+    // A fresh one is served in its place.
+    picture.animate([{ opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1 }], {
+      duration: 600, delay: delay + 350, fill: "backwards", easing: "cubic-bezier(0.16, 1, 0.3, 1)"
+    });
+
+    return flight.finished.finally(() => box.remove());
+  }
 
   list.addEventListener("click", (event) => {
     const button = event.target.closest("[data-step]");
