@@ -34,59 +34,54 @@ body.active { overflow: hidden; }
 
 
 
-/* .navbar, */
+/*-----------------------------------*\
+  #HEADER
+  At the top it lies flat on the picture. Once the page scrolls it turns into
+  a floating pill. On phones and tablets the links fill the whole screen.
+\*-----------------------------------*/
 
 .header {
-  color: white;
-  --btn-color: hsl(23, 61%, 86%);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding-block: 5px;
-  z-index: 4;
-}
-
-.header.active {
+  --edge: clamp(8px, 1vw, 16px);
   position: fixed;
-  top: 0;
-  background-color: hsla(20, 40%, 3%, 0.92);
-  animation: slideIn 0.5s ease-out forwards;
-}
-
-/* Let the food scenes run edge to edge behind the menu. */
-:is(.in-story, .in-table) .header.active { background: linear-gradient(hsla(20, 40%, 3%, 0.75), transparent); }
-
-@keyframes slideIn {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(0); }
+  inset: var(--edge) var(--edge) auto;
+  z-index: 4;
+  color: var(--cream);
 }
 
 .header .container {
+  position: relative;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 64px;
+  padding: 0 8px 0 calc(clamp(20px, 5vw, 80px) - var(--edge));
+  border-radius: 100px;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.header.active .container {
+  background-color: hsla(22, 34%, 8%, 0.96);
+  box-shadow: 0 10px 30px hsla(20, 40%, 3%, 0.45);
 }
 
 .logo {
-  color: white;
-  font-family:  'Rubik', sans-serif;
-  font-size: 2.8rem;
-  font-weight: 700;
-  letter-spacing: -2px;
+  color: var(--cream);
+  font-family: 'Rubik', sans-serif;
+  font-size: 2.9rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
   text-decoration: none;
 }
 
-.logo .span {
-  display: inline-block;
-  color: var(--amber);
-}
+.header h1 { line-height: 1; }
 
 .header-btn-group {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-inline: auto 12px;
+  gap: 8px;
+  margin-left: auto;
 }
 
 .search-btn ion-icon { --ionicon-stroke-width: 50px; }
@@ -95,19 +90,21 @@ body.active { overflow: hidden; }
   display: none;
 }
 
-/* Below the header on phones, inside it on wide screens. */
+/* Drops down under the header. */
 .search-bar {
   position: absolute;
-  inset: 100% clamp(20px, 5vw, 80px) auto;
+  inset: calc(100% + 8px) 0 auto;
 }
 
 .search-bar input {
   display: block;
   width: 100%;
-  padding: 12px 20px;
+  min-height: 56px;
+  padding: 12px 24px;
   background-color: var(--night-raised);
   border: 0;
   border-radius: 100px;
+  box-shadow: 0 12px 32px hsla(20, 40%, 3%, 0.6);
   color: var(--cream);
   font: inherit;
 }
@@ -213,53 +210,50 @@ body.active { overflow: hidden; }
 
 .nav-toggle-btn.active .line.bottom { transform: translate(-1px, -3px) rotate(45deg); }
 
+/* Full-screen menu, opening out from the button. It sits behind the logo and
+   the buttons, so the same button closes it. */
 .navbar {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 30px);
-  background-color: var(--night-raised);
-  border-radius: 24px;
-  padding-inline: 20px;
-  box-shadow: 0 1px 4px hsla(0, 0%, 0%, 0.2);
-  height: 0;
-  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  align-content: center;
+  overflow-y: auto;
+  padding: 96px clamp(20px, 5vw, 80px) 20px;
+  background-color: var(--night);
   visibility: hidden;
-  transition:  0.25s ease;
+  clip-path: circle(0 at calc(100% - 40px) 40px);
 }
 
 .navbar.active {
-  height: 236px;
   visibility: visible;
+  clip-path: circle(150% at calc(100% - 40px) 40px);
 }
 
-.navbar-list { 
-  margin-block: 10px; 
-  list-style: none;
-}
-
-.navbar-list a{
-  text-decoration: none;
-  color: inherit;
-  display: block;
-}
-
-.nav-item:not(:last-child) { border-block-end: 1px solid var(--line); }
+.navbar-list { list-style: none; }
 
 .navbar-link {
+  display: block;
+  width: fit-content;
   color: var(--cream);
-  font-size: 1.4rem;
   font-family: 'Rubik', sans-serif;
-  font-weight: 500;
-  padding: 10px 15px;
-  transition: 0.25s ease;
+  font-size: clamp(3.2rem, min(14.5vw, 9.5svh), 9.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-decoration: none;
 }
 
-.navbar-link:is(:hover, :focus) { color: var(--amber); }
+.navbar-link:is(:hover, [aria-current]) { color: var(--amber); }
 
+@media (max-width: 991px) and (prefers-reduced-motion: no-preference) {
 
-.container { padding-inline: clamp(20px, 5vw, 80px); }
+  .navbar { transition: clip-path 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.6s; }
+
+  .navbar.active { transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s; }
+
+}
+
 
 /*-----------------------------------*\
   #BUTTONS
@@ -836,34 +830,35 @@ html { scrollbar-color: var(--amber) var(--night); }
 
   .nav-toggle-btn { display: none; }
 
-  .header-btn-group { margin-inline: 0; }
+  .header-btn-group { margin-left: 0; }
 
-  .search-bar {
-    position: relative;
-    inset: auto;
-    order: -1;
-    width: 240px;
+  .search-bar { left: auto; width: 380px; }
+
+  .navbar {
+    position: static;
+    z-index: auto;
+    overflow: visible;
+    padding: 0;
+    background: none;
+    visibility: visible;
+    clip-path: none;
   }
 
-  .search-panel { width: 360px; }
+  .navbar-list { display: flex; gap: 2px; }
 
-  .header .container { gap: 20px; }
-
-  .navbar,
-  .navbar.active {
-    all: unset;
-    margin-inline-start: auto;
+  .navbar-link {
+    padding: 0 16px;
+    border-radius: 100px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 44px;
+    letter-spacing: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  .navbar-list {
-    margin-block: 0;
-    display: flex;
-    gap: 5px;
-  }
+  .navbar-link:hover { background-color: hsla(30, 60%, 91%, 0.14); color: var(--cream); }
 
-  .nav-item:not(:last-child) { border-block-end: none; }
-
-  .navbar-link { color: var(--btn-color); }
+  .navbar-link[aria-current] { background-color: var(--amber); color: var(--night); }
 
 }
 

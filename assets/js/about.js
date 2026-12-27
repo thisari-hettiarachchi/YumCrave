@@ -39,9 +39,6 @@
     track.style.transform = `translate3d(${-position}px, 0, 0)`;
     section.style.setProperty("--walk", travel ? (position / travel).toFixed(4) : 0);
 
-    const pinned = rect.top < 60 && rect.bottom > window.innerHeight * 0.5;
-    document.body.classList.toggle("in-table", pinned);
-
     if (position !== target) requestAnimationFrame(tick);
     else running = false;
   }

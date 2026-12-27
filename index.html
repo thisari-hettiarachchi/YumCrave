@@ -33,28 +33,17 @@
       <div class="container">
 
         <h1>
-          <a href="#" class="logo">YumCrave<span class="span"></span></a>
+          <a href="#home" class="logo">YumCrave</a>
         </h1>
 
-        <nav class="navbar" data-navbar>
+        <nav class="navbar" id="navbar" aria-label="Main" data-navbar>
           <ul class="navbar-list">
-
-            <li class="nav-item">
-              <a href="#home" class="navbar-link" data-nav-link>Home</a>
-            </li>
-
-            <li class="nav-item">
-              <a href="#menu-items" class="navbar-link" data-nav-link>Menu</a>
-            </li>
-
-            <li class="nav-item">
-              <a href="#about" class="navbar-link" data-nav-link>About Us</a>
-            </li>
-
-            <li class="nav-item">
-              <a href="#contact-us" class="navbar-link" data-nav-link>Contact Us</a>
-            </li>
-
+            <li><a href="#home" class="navbar-link" data-nav-link>Home</a></li>
+            <li><a href="#special" class="navbar-link" data-nav-link>Special</a></li>
+            <li><a href="#menu-items" class="navbar-link" data-nav-link>Menu</a></li>
+            <li><a href="#about" class="navbar-link" data-nav-link>About Us</a></li>
+            <li><a href="#delivery" class="navbar-link" data-nav-link>Delivery</a></li>
+            <li><a href="#contact-us" class="navbar-link" data-nav-link>Contact Us</a></li>
           </ul>
         </nav>
 
@@ -77,12 +66,11 @@
 
         
 
-          <button class="nav-toggle-btn" aria-label="Toggle Menu" data-menu-toggle-btn>
+          <button type="button" class="nav-toggle-btn" aria-label="Menu" aria-expanded="false" aria-controls="navbar" data-menu-toggle-btn>
             <span class="line top"></span>
             <span class="line middle"></span>
             <span class="line bottom"></span>
           </button>
-        </div>
 
       </div>
     </header>

@@ -42,6 +42,7 @@
 
 .special {
   --surface: var(--amber);
+  scroll-margin-top: 104px;
   overflow-x: clip; /* the burgers start outside the poster */
   display: grid;
   margin: 72px clamp(8px, 1vw, 16px) 0;
