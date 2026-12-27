@@ -117,62 +117,192 @@
 
 /*-----------------------------------*\
   #WHY YUMCRAVE
+  Four panels. The open one shows its reason and a big dish, the others wait
+  as narrow strips: side by side on wide screens, stacked on small ones.
+  why.js opens and closes them; without it all four are open.
 \*-----------------------------------*/
 
 .why-list {
+  container-type: inline-size;
   display: grid;
-  gap: 12px;
+  gap: 10px;
   margin-top: 40px;
   list-style: none;
 }
 
+/* Sizes are fixed for both states, so the text never reflows while a panel
+   moves. The dish is placed by its centre, --x and --y. */
 .why-card {
+  --closed: 84px;
+  --open: 350px;
+  --dish-w: min(66cqw, 340px);
+  --dish-h: 200px;
+  --x: calc(100cqw - var(--dish-w) / 2 - 12px);
+  --y: 236px;
+  --small: 0.36;
   position: relative;
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
   overflow: clip;
-  min-height: 252px;
-  padding: 24px;
+  height: var(--open);
   background-color: var(--card);
-  border-radius: 32px;
+  border-radius: 28px;
   color: var(--night);
 }
 
 .why-card ion-icon {
-  width: 44px;
-  height: 44px;
-  margin-bottom: auto;
-  --ionicon-stroke-width: 34px;
+  position: absolute;
+  top: 24px;
+  left: 18px;
+  width: 36px;
+  height: 36px;
+  --ionicon-stroke-width: 36px;
 }
 
-.why-card h3 {
-  max-width: 7ch;
-  margin-top: 48px;
-  font-family: 'Rubik', sans-serif;
-  font-size: clamp(3.2rem, 3.6vw, 5.6rem);
-  font-weight: 800;
-  line-height: 0.95;
+.why-name button {
+  display: flex;
+  align-items: flex-start;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0 24px 0 64px;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  font: 800 clamp(1.9rem, 5.4vw, 3.4rem) / 84px 'Rubik', sans-serif;
   letter-spacing: -0.035em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.why-card p {
-  max-width: 19ch;
-  margin-top: 10px;
+.why-card :focus-visible { outline-color: var(--night); outline-offset: -8px; }
+
+.why-title { display: none; }
+
+/* Above the dish, but presses still reach the button. */
+.why-text {
+  position: absolute;
+  top: 84px;
+  right: 24px;
+  left: 24px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.why-text p {
+  max-width: 30ch;
+  font-size: 1.7rem;
   line-height: 1.4;
 }
 
-/* The dish runs off the edge of its card. */
 .why-card img {
   position: absolute;
-  top: 50%;
-  right: var(--off, -26%);
-  width: var(--w, 62%);
-  height: auto;
-  translate: 0 -50%;
+  top: calc(var(--dish-h) / -2);
+  left: calc(var(--dish-w) / -2);
+  width: var(--dish-w);
+  height: var(--dish-h);
+  object-fit: contain;
+  transform: translate(var(--x), var(--y)) scale(var(--size, 1)) rotate(var(--turn, 0deg));
 }
 
-.why-card[data-category="drinks"] img { --w: 38%; --off: -2%; top: 58%; }
+.why-list.is-live .why-card:not(.is-open) {
+  --x: calc(100cqw - 24px); /* half off the edge, clear of the name */
+  --y: 42px;
+  --size: var(--small);
+  --turn: -14deg;
+  height: var(--closed);
+}
+
+.why-list.is-live .why-card:not(.is-open) .why-text {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 345px) {
+  .why-card { --small: 0; }
+}
+
+@media (min-width: 900px) {
+
+  .why-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .why-list.is-live { display: flex; }
+
+  .why-card {
+    --closed: clamp(96px, 9.5cqw, 160px);
+    --open: calc(50cqw - 6px);
+    --tall: clamp(440px, 62svh, 680px);
+    --dish-w: calc(var(--open) * 0.52);
+    --dish-h: calc(var(--tall) * 0.86);
+    --x: calc(var(--open) - var(--dish-w) / 2 - 2cqw);
+    --y: calc(var(--tall) * 0.39);
+    --small: 0.3;
+    flex: none;
+    width: var(--open);
+    height: var(--tall);
+    border-radius: clamp(32px, 3vw, 48px);
+  }
+
+  /* The glass is tall and narrow, so it needs its own place and size. */
+  .why-card[data-category="drinks"] { --y: calc(var(--tall) * 0.5); --small: 0.22; }
+
+  .why-list.is-live .why-card { --open: calc(100cqw - 3 * (var(--closed) + 12px)); }
+
+  .why-list.is-live .why-card:not(.is-open) {
+    --x: calc(var(--closed) / 2);
+    --y: calc(var(--tall) * 0.27);
+    width: var(--closed);
+    height: var(--tall);
+  }
+
+  .why-card ion-icon {
+    top: 32px;
+    left: calc(var(--closed) / 2 - 22px);
+    width: 44px;
+    height: 44px;
+  }
+
+  /* The name runs up the closed strip. */
+  .why-name button {
+    align-items: center;
+    padding: 32px 0;
+    font-size: clamp(2.6rem, 2.8cqw, 4.4rem);
+    line-height: 1;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+
+  .why-list:not(.is-live) .why-name button,
+  .why-card.is-open .why-name button { color: transparent; }
+
+  .why-text {
+    top: auto;
+    right: auto;
+    bottom: 36px;
+    left: calc(var(--closed) / 2 - 22px);
+  }
+
+  .why-title {
+    display: block;
+    width: min-content;
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(3.6rem, 5.4cqw, 9.6rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+
+  .why-text p {
+    width: 26ch;
+    margin-top: 16px;
+    font-size: clamp(1.6rem, 1.4cqw, 2.2rem);
+  }
+
+}
 
 /*-----------------------------------*\
   #REVIEWS
@@ -539,30 +669,6 @@
 
   .special-title { max-width: 12ch; }
 
-  .why-list { grid-template-columns: repeat(12, 1fr); gap: 16px; }
-
-  .why-card p { max-width: 24ch; }
-
-  .why-card {
-    grid-column: span 7;
-    min-height: clamp(320px, 30vw, 460px);
-    padding: clamp(24px, 2.4vw, 40px);
-  }
-
-  .why-card:nth-child(4n + 2),
-  .why-card:nth-child(4n + 3) { grid-column: span 5; }
-
-  .why-card img { --w: 58%; --off: -10%; }
-
-  /* Narrow cards hold their dish at the top, clear of the words. */
-  .why-card:is(:nth-child(4n + 2), :nth-child(4n + 3)) img {
-    --w: 86%;
-    --off: -26%;
-    top: 27%;
-  }
-
-  .why-card[data-category="drinks"] img { --w: 38%; --off: 8%; top: 56%; }
-
 }
 
 @media (min-width: 900px) {
@@ -623,15 +729,23 @@
 
 @media (prefers-reduced-motion: no-preference) {
 
-  .why-card img { transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1), rotate 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+  .why-card, .why-card img {
+    transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-property: width, height, transform;
+  }
+
+  /* Words come in once there is room for them, and leave at once. */
+  .why-text { transition: opacity 0.4s ease 0.2s, visibility 0s 0.2s; }
+
+  .why-list.is-live .why-card:not(.is-open) .why-text { transition: opacity 0.12s ease, visibility 0s 0.12s; }
+
+  .why-name button { transition: color 0.3s ease 0.3s; }
+
+  .why-card.is-open .why-name button { transition: color 0.1s ease; }
 
   .ticket { animation: ticket-in 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 
   @keyframes ticket-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-
-  @media (hover: hover) {
-    .why-card:hover img { scale: 1.08; rotate: -5deg; }
-  }
 
   @supports (animation-timeline: view()) {
 

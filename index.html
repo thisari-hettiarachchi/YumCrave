@@ -781,29 +781,41 @@
 
         <section class="block why" id="why">
           <h2 class="section-title">Why Choose YumCrave?</h2>
-          <ul class="why-list">
+          <ul class="why-list" data-why>
             <li class="why-card" data-category="drinks">
               <ion-icon name="leaf-outline" aria-hidden="true"></ion-icon>
-              <h3>Fresh Ingredients</h3>
-              <p>Vegetables, meat and dairy, prepared fresh in the kitchen each day.</p>
+              <h3 class="why-name"><button type="button" aria-expanded="true" aria-controls="why-1">Fresh Ingredients</button></h3>
+              <div class="why-text" id="why-1">
+                <span class="why-title" aria-hidden="true">Fresh Ingredients</span>
+                <p>Vegetables, meat and dairy, prepared fresh in the kitchen each day.</p>
+              </div>
               <img src="./assets/media/menu-mint-lime-mojito.webp" width="576" height="881" loading="lazy" alt="">
             </li>
             <li class="why-card" data-category="pastas">
               <ion-icon name="restaurant-outline" aria-hidden="true"></ion-icon>
-              <h3>Expert Chefs</h3>
-              <p>Cooks who know their grill, their dough and their sauces.</p>
+              <h3 class="why-name"><button type="button" aria-expanded="true" aria-controls="why-2">Expert Chefs</button></h3>
+              <div class="why-text" id="why-2">
+                <span class="why-title" aria-hidden="true">Expert Chefs</span>
+                <p>Cooks who know their grill, their dough and their sauces.</p>
+              </div>
               <img src="./assets/media/menu-spaghetti.webp" width="720" height="399" loading="lazy" alt="">
             </li>
             <li class="why-card" data-category="pizzas">
               <ion-icon name="bicycle-outline" aria-hidden="true"></ion-icon>
-              <h3>Fast Delivery</h3>
-              <p>Hot food from the nearest branch straight to your door.</p>
+              <h3 class="why-name"><button type="button" aria-expanded="true" aria-controls="why-3">Fast Delivery</button></h3>
+              <div class="why-text" id="why-3">
+                <span class="why-title" aria-hidden="true">Fast Delivery</span>
+                <p>Hot food from the nearest branch straight to your door.</p>
+              </div>
               <img src="./assets/media/menu-extra-cheese-pizza.webp" width="702" height="487" loading="lazy" alt="">
             </li>
             <li class="why-card" data-category="desserts">
               <ion-icon name="pricetag-outline" aria-hidden="true"></ion-icon>
-              <h3>Affordable Prices</h3>
-              <p>Generous plates at prices that work for any day of the week.</p>
+              <h3 class="why-name"><button type="button" aria-expanded="true" aria-controls="why-4">Affordable Prices</button></h3>
+              <div class="why-text" id="why-4">
+                <span class="why-title" aria-hidden="true">Affordable Prices</span>
+                <p>Generous plates at prices that work for any day of the week.</p>
+              </div>
               <img src="./assets/media/menu-burger-platter.webp" width="700" height="480" loading="lazy" alt="">
             </li>
           </ul>
@@ -1168,6 +1180,7 @@
         <script src="./assets/js/script.js" defer></script>
         <script src="./assets/js/story.js" defer></script>
         <script src="./assets/js/about.js" defer></script>
+        <script src="./assets/js/why.js" defer></script>
         <script src="./assets/js/reviews.js" defer></script>
         <script src="./assets/js/menu.js" defer></script>
         <script src="./assets/js/cart.js" defer></script>
