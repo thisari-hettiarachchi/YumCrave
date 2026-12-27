@@ -935,13 +935,9 @@
         -->
 
         <section class="block delivery" id="delivery">
-          <h2 class="section-title">Order &amp; Delivery</h2>
-          <div class="delivery-grid">
-            <ol class="order-steps">
-              <li><h3>Fill your cart</h3><p>Add the dishes you want and set how many.</p></li>
-              <li><h3>Call your branch</h3><p>Ring the nearest branch and read them your cart.</p></li>
-              <li><h3>Delivery or pickup</h3><p>Wait at home, or collect it from the counter for free.</p></li>
-            </ol>
+          <div class="delivery-scene">
+            <h2 class="section-title">Order &amp; Delivery</h2>
+            <video class="rider" src="./assets/media/rider.mp4" poster="./assets/media/rider.webp" width="1280" height="800" muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-rider></video>
 
             <!-- The chosen area decides which ticket shows. No script needed. -->
             <div class="areas">
@@ -986,6 +982,12 @@
               </div>
             </div>
           </div>
+
+          <ol class="order-steps">
+            <li><h3>Fill your cart</h3><p>Add the dishes you want and set how many.</p></li>
+            <li><h3>Call your branch</h3><p>Ring the nearest branch and read them your cart.</p></li>
+            <li><h3>Delivery or pickup</h3><p>Wait at home, or collect it from the counter for free.</p></li>
+          </ol>
         </section>
 
 
@@ -1185,6 +1187,7 @@
         <script src="./assets/js/menu.js" defer></script>
         <script src="./assets/js/cart.js" defer></script>
         <script src="./assets/js/search.js" defer></script>
+        <script src="./assets/js/delivery.js" defer></script>
         <script src="./assets/js/newsletter.js" defer></script>
 
         <!-- 

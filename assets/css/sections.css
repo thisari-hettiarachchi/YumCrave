@@ -444,16 +444,46 @@
   #ORDER & DELIVERY
 \*-----------------------------------*/
 
-.delivery-grid {
-  display: grid;
-  gap: 56px clamp(40px, 6vw, 112px);
-  margin-top: 40px;
+/* The rider comes in from the edge of the screen and stops beside the ticket.
+   delivery.js plays the clip; without it he is already there. */
+.delivery { overflow-x: clip; }
+
+.delivery-scene { position: relative; }
+
+/* Always one line, so it shrinks a little on phones. */
+.delivery-scene .section-title {
+  position: relative;
+  z-index: 1;
+  max-width: none;
+  font-size: min(11vw, clamp(4.4rem, 7vw, 9.6rem));
+  white-space: nowrap;
 }
 
+.rider {
+  display: block;
+  width: 100vw;
+  height: min(84vw, 520px);
+  margin: 8px calc(clamp(20px, 5vw, 80px) * -1) 12px;
+  object-fit: cover;
+  object-position: 54% 50%;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  /* The studio floor melts into the page on every side. */
+  -webkit-mask-image: linear-gradient(to right, transparent, black 16%, black var(--fade, 90%), transparent var(--gone, 100%)), linear-gradient(to bottom, transparent, black 8%, black 87%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, black 16%, black var(--fade, 90%), transparent var(--gone, 100%)), linear-gradient(to bottom, transparent, black 8%, black 87%, transparent);
+  mask-composite: intersect;
+}
+
+.rider.is-away { opacity: 0; }
+
+.areas { position: relative; }
+
+/* The steps stand along a road. */
 .order-steps {
   display: grid;
-  gap: 32px;
-  align-content: center;
+  gap: 28px clamp(24px, 4vw, 64px);
+  margin-top: clamp(56px, 6vw, 96px);
   list-style: none;
   counter-reset: step;
 }
@@ -461,9 +491,9 @@
 .order-steps li {
   display: grid;
   grid-template: auto 1fr / 1.1em 1fr;
-  column-gap: 20px;
+  column-gap: 16px;
   counter-increment: step;
-  font-size: clamp(6.4rem, 6.6vw, 9.6rem);
+  font-size: clamp(6.4rem, 6vw, 9.6rem);
 }
 
 .order-steps li::before {
@@ -479,13 +509,13 @@
 
 .order-steps h3 {
   font-family: 'Rubik', sans-serif;
-  font-size: clamp(2.4rem, 2.2vw, 3.2rem);
+  font-size: clamp(2.2rem, 1.9vw, 3rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
-.order-steps p { color: var(--cream-dim); font-size: 1.6rem; }
+.order-steps p { max-width: 30ch; color: var(--cream-dim); font-size: 1.6rem; line-height: 1.45; }
 
 .area-picker {
   display: flex;
@@ -498,7 +528,7 @@
 .area-picker legend {
   margin-bottom: 12px;
   font-family: 'Rubik', sans-serif;
-  font-size: 1.8rem;
+  font-size: clamp(2rem, 1.8vw, 2.6rem);
   font-weight: 600;
 }
 
@@ -695,7 +725,27 @@
 
   .review:nth-child(even) { margin-top: 64px; }
 
-  .delivery-grid { grid-template-columns: 1fr 1fr; }
+  .delivery-scene .areas { z-index: 1; width: 44%; margin-top: clamp(28px, 3vw, 48px); }
+
+  /* Its right edge lies outside the screen, where he starts. */
+  .rider {
+    --fade: 82%;
+    --gone: 90%;
+    position: absolute;
+    top: 50%;
+    right: calc(clamp(20px, 5vw, 80px) * -1 - 7vw);
+    width: min(74vw, 1280px);
+    height: auto;
+    aspect-ratio: 1280 / 800;
+    margin: 0;
+    translate: 0 -50%;
+  }
+
+  .order-steps {
+    grid-template-columns: repeat(3, 1fr);
+    padding-top: clamp(32px, 3.4vw, 56px);
+    border-top: 4px dashed hsla(32, 100%, 59%, 0.55);
+  }
 
   .newsletter {
     margin-top: 144px;
