@@ -12,6 +12,12 @@
   const filters = document.querySelector("[data-filters]");
   let deal = () => {};
 
+  [...filters.children].forEach((button) => {
+    const { filter } = button.dataset;
+    const total = items.filter((item) => filter === "all" || item.dataset.category === filter).length;
+    button.querySelector("[data-count]").textContent = `${total} ${total === 1 ? "item" : "items"}`;
+  });
+
   filters.hidden = false;
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("button");
@@ -21,6 +27,8 @@
     [...filters.children].forEach((other) => {
       other.setAttribute("aria-pressed", String(other === button));
     });
+    // On phones the tiles scroll sideways, so bring the chosen one fully into view.
+    button.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
     items.forEach((item) => {
       item.hidden = category !== "all" && item.dataset.category !== category;
     });

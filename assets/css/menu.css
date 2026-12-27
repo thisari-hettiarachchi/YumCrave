@@ -18,44 +18,109 @@
 
 .menu-cards { --card: var(--cream); }
 
-/* Categories, in the same colours as the food scenes */
-.item-filter {
-  display: flex;
-  gap: 8px;
-  margin: 32px calc(clamp(20px, 5vw, 80px) * -1) 0;
-  padding: 6px clamp(20px, 5vw, 80px);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.item-filter[hidden] { display: none; }
-
-.item-filter button {
-  flex: none;
-  padding: 14px 24px;
-  background-color: var(--night-raised);
-  border: 0;
-  border-radius: 100px;
-  color: var(--cream);
-  font-family: 'Rubik', sans-serif;
-  font-size: clamp(1.7rem, 1.6vw, 2.2rem);
-  font-weight: 600;
-  line-height: 1.2;
-  cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
+/* Each category has one colour, shared by its tile and its cards. */
 :is([data-filter="burgers"], [data-category="burgers"]) { --card: hsl(32, 100%, 59%); }
 :is([data-filter="pizzas"], [data-category="pizzas"]) { --card: hsl(9, 92%, 62%); }
 :is([data-filter="pastas"], [data-category="pastas"]) { --card: hsl(42, 96%, 62%); }
 :is([data-filter="desserts"], [data-category="desserts"]) { --card: hsl(348, 88%, 72%); }
 :is([data-filter="drinks"], [data-category="drinks"]) { --card: hsl(74, 74%, 56%); }
 
-.item-filter button:hover { color: var(--card); }
+/* Category picker: one tile per category, in the colours of the food scenes.
+   Phones scroll it sideways. The chosen tile fills with its colour. */
+.categories {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 132px;
+  gap: 12px;
+  margin: 16px calc(clamp(20px, 5vw, 80px) * -1) 0;
+  padding: 40px clamp(20px, 5vw, 80px) 8px;
+  overflow-x: auto;
+  scroll-padding-inline: clamp(20px, 5vw, 80px);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
 
-.item-filter button[aria-pressed="true"] {
+.categories[hidden] { display: none; }
+
+.category {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 0 12px 18px;
+  background-color: var(--night-raised);
+  border: 0;
+  border-radius: 28px;
+  color: var(--cream);
+  font-family: 'Rubik', sans-serif;
+  line-height: 1.2;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.category img {
+  width: 100%;
+  height: 104px;
+  margin: -28px 0 14px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.category-name {
+  font-size: clamp(1.8rem, 1.6vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.category-count {
+  color: var(--cream-dim);
+  font-size: 1.4rem;
+  transition: color 0.3s ease;
+}
+
+.category[aria-pressed="true"] {
   background-color: var(--card);
   color: var(--night);
+}
+
+.category[aria-pressed="true"] .category-count { color: hsl(20, 40%, 14%); }
+
+@media (hover: hover) {
+  .category[aria-pressed="false"]:hover { color: var(--card); }
+}
+
+@media (min-width: 768px) {
+
+  .categories {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: row;
+    gap: 56px 16px;
+    margin: 40px 0 0;
+    padding: 40px 0 0;
+    overflow: visible;
+  }
+
+  .category img {
+    height: 132px;
+    margin-top: -40px;
+  }
+
+}
+
+@media (min-width: 1000px) {
+  .categories { grid-template-columns: repeat(6, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .category img { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  .category[aria-pressed="true"] img { transform: translateY(-6px) scale(1.08); }
+
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .category:hover img { transform: translateY(-8px) rotate(-4deg) scale(1.08); }
 }
 
 .item[hidden] { display: none; }

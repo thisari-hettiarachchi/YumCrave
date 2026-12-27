@@ -298,13 +298,37 @@
         <section class="menu-cards" id="menu-items">
           <h2 class="menu-title">Pick your favorite</h2>
 
-          <div class="item-filter" role="group" aria-label="Menu categories" data-filters hidden>
-            <button type="button" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-filter="burgers" aria-pressed="false">Burgers</button>
-            <button type="button" data-filter="pizzas" aria-pressed="false">Pizzas</button>
-            <button type="button" data-filter="pastas" aria-pressed="false">Pastas</button>
-            <button type="button" data-filter="desserts" aria-pressed="false">Desserts</button>
-            <button type="button" data-filter="drinks" aria-pressed="false">Drinks</button>
+          <div class="categories" role="group" aria-label="Menu categories" data-filters hidden>
+            <button type="button" class="category" data-filter="all" aria-pressed="true">
+              <img src="./assets/media/menu-burger-platter.webp" width="700" height="480" loading="lazy" alt="">
+              <span class="category-name">All</span>
+              <span class="category-count" data-count></span>
+            </button>
+            <button type="button" class="category" data-filter="burgers" aria-pressed="false">
+              <img src="./assets/media/menu-bbq-chicken-burger.webp" width="658" height="644" loading="lazy" alt="">
+              <span class="category-name">Burgers</span>
+              <span class="category-count" data-count></span>
+            </button>
+            <button type="button" class="category" data-filter="pizzas" aria-pressed="false">
+              <img src="./assets/media/menu-margherita-pizza.webp" width="700" height="410" loading="lazy" alt="">
+              <span class="category-name">Pizzas</span>
+              <span class="category-count" data-count></span>
+            </button>
+            <button type="button" class="category" data-filter="pastas" aria-pressed="false">
+              <img src="./assets/media/menu-spaghetti-pomodoro.webp" width="720" height="381" loading="lazy" alt="">
+              <span class="category-name">Pastas</span>
+              <span class="category-count" data-count></span>
+            </button>
+            <button type="button" class="category" data-filter="desserts" aria-pressed="false">
+              <img src="./assets/media/menu-berry-macaron.webp" width="506" height="616" loading="lazy" alt="">
+              <span class="category-name">Desserts</span>
+              <span class="category-count" data-count></span>
+            </button>
+            <button type="button" class="category" data-filter="drinks" aria-pressed="false">
+              <img src="./assets/media/menu-iced-latte.webp" width="394" height="864" loading="lazy" alt="">
+              <span class="category-name">Drinks</span>
+              <span class="category-count" data-count></span>
+            </button>
           </div>
 
           <ul class="item-list" data-items>
