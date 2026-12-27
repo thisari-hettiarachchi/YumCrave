@@ -674,6 +674,7 @@ body.active { overflow: hidden; }
   right: 20px;
   display: grid;
   background-color: var(--amber);
+  box-shadow: 0 0 0 3px var(--night); /* keeps it visible on the amber areas */
   color: var(--night);
   z-index: 2;
   opacity: 0;

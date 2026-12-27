@@ -1,143 +1,177 @@
 /*-----------------------------------*\
   Sections around the menu: special, why, reviews, delivery, newsletter.
-  Colours come from the food scenes, as on the menu cards.
+  Same material as the menu cards: flat food colours, large round corners and
+  dishes that break out over the edge.
 \*-----------------------------------*/
 
 :is(.why-card, .review)[data-category="burgers"] { --card: hsl(32, 100%, 59%); }
 :is(.why-card, .review)[data-category="pizzas"] { --card: hsl(9, 92%, 62%); }
+:is(.why-card, .review)[data-category="pastas"] { --card: hsl(42, 96%, 62%); }
 :is(.why-card, .review)[data-category="desserts"] { --card: hsl(348, 88%, 72%); }
 :is(.why-card, .review)[data-category="drinks"] { --card: hsl(74, 74%, 56%); }
 
-.block { padding: clamp(72px, 9vw, 136px) clamp(20px, 5vw, 80px); }
+/* Buttons and focus rings on a coloured surface */
+:is(.special, .ticket, .newsletter) {
+  --btn: var(--night);
+  --btn-ink: var(--cream);
+  --btn-dot: var(--surface);
+  --btn-arrow: var(--night);
+  --btn-hover: hsl(22, 34%, 16%);
+  background-color: var(--surface);
+  color: var(--night);
+}
+
+:is(.special, .ticket, .newsletter) :focus-visible { outline-color: var(--night); }
+
+.block { padding: clamp(80px, 10vw, 152px) clamp(20px, 5vw, 80px) 0; }
 
 .section-title {
-  max-width: 14ch;
+  max-width: 12ch;
   font-family: 'Rubik', sans-serif;
-  font-size: clamp(4rem, 5vw, 7.2rem);
+  font-size: clamp(4.4rem, 7vw, 9.6rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 0.95;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
 /*-----------------------------------*\
   #TODAY'S SPECIAL
+  A poster. The two burgers slide together as it scrolls in.
 \*-----------------------------------*/
 
 .special {
-  --btn: var(--night);
-  --btn-ink: var(--cream);
-  --btn-dot: var(--amber);
-  --btn-arrow: var(--night);
-  --btn-hover: hsl(22, 34%, 16%);
+  --surface: var(--amber);
+  overflow-x: clip; /* the burgers start outside the poster */
   display: grid;
-  gap: 32px clamp(32px, 6vw, 112px);
-  align-items: center;
-  margin-top: 88px;
-  padding: 0 clamp(20px, 5vw, 80px) 56px;
-  background-color: var(--amber);
-  color: var(--night);
-}
-
-/* Two burgers, one in front of the other, breaking out over the top edge. */
-.special-food {
-  display: flex;
-  justify-content: center;
-  margin-top: -56px;
-}
-
-.special-food img {
-  width: min(56%, 440px);
-  height: auto;
-  object-fit: contain;
-}
-
-.special-food img:first-child {
-  align-self: flex-start;
-  margin-right: -12%;
-  transform: rotate(-6deg);
-}
-
-.special-food img:last-child {
-  position: relative;
-  margin-top: 40px;
+  margin: 72px clamp(8px, 1vw, 16px) 0;
+  padding: 0 clamp(20px, 4vw, 64px) 40px;
+  border-radius: clamp(32px, 4vw, 56px);
 }
 
 .special-tag {
-  margin-bottom: 12px;
   font-family: 'Rubik', sans-serif;
-  font-size: 1.8rem;
+  font-size: clamp(1.8rem, 1.6vw, 2.2rem);
   font-weight: 600;
 }
 
 .special-title {
-  max-width: 11ch;
+  max-width: 7ch;
+  margin: 8px 0 24px;
   font-family: 'Rubik', sans-serif;
-  font-size: clamp(4.8rem, 6.4vw, 10rem);
+  font-size: clamp(5.6rem, 15.5vw, 9.6rem);
   font-weight: 800;
-  line-height: 0.92;
+  line-height: 0.88;
   letter-spacing: -0.04em;
 }
 
-.special-deal {
+.special .item-name { margin-bottom: 20px; }
+
+.special-food {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 24px;
-  margin: 24px 0;
+  align-items: flex-end;
+  justify-content: center;
+  order: -1;
+  margin: -48px 0 28px;
 }
 
+.special-food img {
+  flex: none;
+  width: 58%;
+  max-width: 420px;
+  height: auto;
+}
+
+.special-food img:first-child { margin: 0 -10% 8% 0; }
+
+.special-food img + img { position: relative; }
+
+/* A price seal, like the stickers on a takeaway box. */
 .special-price {
+  position: absolute;
+  right: -6px;
+  bottom: -18px;
+  display: grid;
+  place-content: center;
+  width: clamp(108px, 13vw, 184px);
+  aspect-ratio: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%230b0705' d='M99.6 50.0L99.2 51.8L98.2 53.6L96.7 55.3L95.2 56.8L94.0 58.3L93.3 59.9L93.2 61.6L93.7 63.5L94.4 65.5L95.0 67.6L95.1 69.7L94.7 71.5L93.5 73.0L91.8 74.2L89.8 75.0L87.8 75.7L86.0 76.6L84.7 77.7L83.9 79.2L83.5 81.1L83.2 83.2L82.9 85.4L82.1 87.3L80.9 88.8L79.2 89.6L77.2 89.9L75.0 89.8L72.9 89.6L70.9 89.6L69.3 90.0L67.9 91.0L66.7 92.5L65.5 94.4L64.2 96.2L62.7 97.6L61.0 98.4L59.2 98.4L57.2 97.8L55.3 96.7L53.4 95.6L51.7 94.7L50.0 94.4L48.3 94.7L46.6 95.6L44.7 96.7L42.8 97.8L40.8 98.4L39.0 98.4L37.3 97.6L35.8 96.2L34.5 94.4L33.3 92.5L32.1 91.0L30.7 90.0L29.1 89.6L27.2 89.6L25.0 89.8L22.8 89.9L20.8 89.6L19.1 88.8L17.9 87.3L17.1 85.4L16.8 83.2L16.5 81.1L16.1 79.2L15.3 77.7L14.0 76.6L12.2 75.7L10.2 75.0L8.2 74.1L6.5 73.0L5.3 71.5L4.9 69.7L5.0 67.6L5.6 65.5L6.3 63.5L6.8 61.6L6.7 59.9L6.0 58.3L4.8 56.8L3.3 55.3L1.8 53.6L0.8 51.8L0.4 50.0L0.8 48.2L1.8 46.4L3.3 44.7L4.8 43.2L6.0 41.7L6.7 40.1L6.8 38.4L6.3 36.5L5.6 34.5L5.0 32.4L4.9 30.3L5.3 28.5L6.5 27.0L8.2 25.8L10.2 25.0L12.2 24.3L14.0 23.4L15.3 22.3L16.1 20.8L16.5 18.9L16.8 16.8L17.1 14.6L17.9 12.7L19.1 11.2L20.8 10.4L22.8 10.1L25.0 10.2L27.1 10.4L29.1 10.4L30.7 10.0L32.1 9.0L33.3 7.5L34.5 5.6L35.8 3.8L37.3 2.4L39.0 1.6L40.8 1.6L42.8 2.2L44.7 3.3L46.6 4.4L48.3 5.3L50.0 5.6L51.7 5.3L53.4 4.4L55.3 3.3L57.2 2.2L59.2 1.6L61.0 1.6L62.7 2.4L64.2 3.8L65.5 5.6L66.7 7.5L67.9 9.0L69.3 10.0L70.9 10.4L72.8 10.4L75.0 10.2L77.2 10.1L79.2 10.4L80.9 11.2L82.1 12.7L82.9 14.6L83.2 16.8L83.5 18.9L83.9 20.8L84.7 22.3L86.0 23.4L87.8 24.3L89.8 25.0L91.8 25.8L93.5 27.0L94.7 28.5L95.1 30.3L95.0 32.4L94.4 34.5L93.7 36.5L93.2 38.4L93.3 40.1L94.0 41.7L95.2 43.2L96.7 44.7L98.2 46.4L99.2 48.2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  color: var(--amber);
   font-family: 'Rubik', sans-serif;
-  font-size: clamp(3.2rem, 3.4vw, 4.8rem);
+  font-size: clamp(2.8rem, 3.4vw, 4.8rem);
   font-weight: 800;
+  line-height: 1;
   letter-spacing: -0.03em;
-  line-height: 1.1;
-  white-space: nowrap;
+  text-align: center;
+  transform: rotate(10deg);
 }
 
-.special-price span { font-size: 0.6em; font-weight: 600; }
-
-.special :focus-visible { outline-color: var(--night); }
+.special-price span {
+  display: block;
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
 
 /*-----------------------------------*\
   #WHY YUMCRAVE
 \*-----------------------------------*/
 
-.why-list,
-.review-list {
+.why-list {
   display: grid;
-  gap: 16px;
+  gap: 12px;
   margin-top: 40px;
   list-style: none;
 }
 
 .why-card {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow: clip;
+  min-height: 252px;
   padding: 24px;
   background-color: var(--card);
-  border-radius: 28px;
+  border-radius: 32px;
   color: var(--night);
 }
 
 .why-card ion-icon {
-  grid-row: span 2;
-  width: 48px;
-  height: 48px;
-  --ionicon-stroke-width: 30px;
+  width: 44px;
+  height: 44px;
+  margin-bottom: auto;
+  --ionicon-stroke-width: 34px;
 }
 
 .why-card h3 {
+  max-width: 7ch;
+  margin-top: 48px;
   font-family: 'Rubik', sans-serif;
-  font-size: clamp(2.2rem, 1.9vw, 2.8rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(3.2rem, 3.6vw, 5.6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
 }
 
-.why-card p { line-height: 1.45; }
+.why-card p {
+  max-width: 19ch;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+/* The dish runs off the edge of its card. */
+.why-card img {
+  position: absolute;
+  top: 50%;
+  right: var(--off, -26%);
+  width: var(--w, 62%);
+  height: auto;
+  translate: 0 -50%;
+}
+
+.why-card[data-category="drinks"] img { --w: 38%; --off: -2%; top: 58%; }
 
 /*-----------------------------------*\
   #REVIEWS
@@ -153,49 +187,68 @@
 
 .sample-tag { color: var(--cream-dim); }
 
-.review {
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-  background-color: var(--night-raised);
-  border-radius: 28px;
+.review-list {
+  display: grid;
+  gap: 72px 20px;
+  margin-top: 112px;
+  list-style: none;
+}
+
+/* What someone said, with the dish they had sitting on top. */
+.bubble {
+  position: relative;
+  padding: 32px 28px 36px;
+  background-color: var(--cream);
+  border-radius: 32px 32px 32px 6px;
+  color: var(--night);
+}
+
+.bubble img {
+  position: absolute;
+  right: 20px;
+  bottom: calc(100% - 76px);
+  width: auto;
+  max-width: 44%;
+  height: 148px;
+  object-fit: contain;
+  object-position: right bottom;
 }
 
 .stars {
-  width: 120px;
+  width: 130px;
   height: 24px;
-  background-color: var(--card);
-  -webkit-mask: var(--star) left center / 24px 20px repeat-x;
-  mask: var(--star) left center / 24px 20px repeat-x;
+  background-color: hsl(20, 92%, 44%);
+  -webkit-mask: var(--star) left center / 26px 22px repeat-x;
+  mask: var(--star) left center / 26px 22px repeat-x;
 }
 
-.review blockquote {
-  margin: 20px 0 32px;
+.bubble blockquote {
+  margin-top: 36px;
   font-family: 'Rubik', sans-serif;
-  font-size: clamp(2.2rem, 1.9vw, 2.8rem);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.6rem, 2.3vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
 }
 
 .review-name {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: auto;
-  color: var(--cream-dim);
+  margin-top: 14px;
 }
 
 .avatar {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   background-color: var(--card);
   border-radius: 50%;
   color: var(--night);
   font-family: 'Rubik', sans-serif;
-  font-size: 1.8rem;
+  font-size: 2rem;
   font-weight: 700;
 }
 
@@ -203,72 +256,153 @@
   #ORDER & DELIVERY
 \*-----------------------------------*/
 
-.delivery { padding-top: 0; }
-
 .delivery-grid {
   display: grid;
-  gap: 48px clamp(48px, 8vw, 144px);
+  gap: 56px clamp(40px, 6vw, 112px);
   margin-top: 40px;
 }
 
 .order-steps {
   display: grid;
-  gap: 28px;
+  gap: 32px;
+  align-content: center;
   list-style: none;
   counter-reset: step;
 }
 
 .order-steps li {
   display: grid;
-  grid-template: auto 1fr / 48px 1fr;
+  grid-template: auto 1fr / 1.1em 1fr;
   column-gap: 20px;
   counter-increment: step;
+  font-size: clamp(6.4rem, 6.6vw, 9.6rem);
 }
 
 .order-steps li::before {
   content: counter(step);
   grid-row: span 2;
+  align-self: center;
   color: var(--amber);
   font-family: 'Rubik', sans-serif;
-  font-size: 5.6rem;
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 0.8;
+  text-align: center;
 }
 
 .order-steps h3 {
   font-family: 'Rubik', sans-serif;
-  font-size: 2.2rem;
+  font-size: clamp(2.4rem, 2.2vw, 3.2rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
-.order-steps p { color: var(--cream-dim); }
+.order-steps p { color: var(--cream-dim); font-size: 1.6rem; }
 
-.rates {
-  width: 100%;
-  border-collapse: collapse;
-  align-self: start;
-  text-align: left;
-  font-variant-numeric: tabular-nums;
+.area-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  border: 0;
 }
 
-.rates :is(th, td) { padding: 16px 12px 16px 0; }
-
-.rates :is(th, td):last-child { padding-right: 0; text-align: right; }
-
-.rates thead th {
-  padding-top: 0;
-  color: var(--cream-dim);
-  font-size: 1.4rem;
-  font-weight: 400;
+.area-picker legend {
+  margin-bottom: 12px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
 }
 
-.rates tbody tr { border-top: 1px solid var(--line); }
+.area-picker label {
+  position: relative;
+  padding: 11px clamp(10px, 2.9vw, 18px);
+  background-color: hsla(30, 60%, 91%, 0.12);
+  border-radius: 100px;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 600;
+  line-height: 24px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
 
-.rates tbody th {
+.area-picker input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.area-picker label:hover { background-color: hsla(30, 60%, 91%, 0.22); }
+
+.area-picker label:has(:checked) { background-color: var(--cream); color: var(--night); }
+
+.area-picker label:has(:focus-visible) { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+/* A torn-off ticket: two notches mark the tear line above the foot. */
+.ticket {
+  --foot: 104px;
+  --notch: calc(100% - var(--foot));
+  container-type: inline-size;
+  padding: 28px clamp(20px, 6vw, 32px) 0;
+  border-radius: 32px;
+  -webkit-mask: radial-gradient(circle 14px at 0 var(--notch), transparent 97%, black) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% var(--notch), transparent 97%, black) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 14px at 0 var(--notch), transparent 97%, black) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% var(--notch), transparent 97%, black) right / 51% 100% no-repeat;
+}
+
+.ticket + .ticket { margin-top: 16px; }
+
+/* Same colours as the branches. */
+.ticket-colombo { --surface: var(--amber); }
+.ticket-kandy { --surface: hsl(9, 92%, 62%); }
+.ticket-galle { --surface: hsl(74, 74%, 56%); }
+.ticket-pickup { --surface: hsl(348, 88%, 72%); }
+
+.ticket h3 {
   font-family: 'Rubik', sans-serif;
   font-size: clamp(2rem, 1.8vw, 2.6rem);
   font-weight: 700;
+}
+
+.ticket-time {
+  margin: clamp(20px, 4vw, 64px) 0 20px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 19cqi;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.ticket-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: var(--foot);
+  border-top: 2px dashed hsla(20, 40%, 3%, 0.45);
+  line-height: 1.25;
+}
+
+.ticket-foot strong {
+  display: block;
+  font-family: 'Rubik', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .ticket .btn { gap: 10px; padding-left: 18px; }
+}
+
+@supports selector(:has(a)) {
+  .areas .ticket { display: none; margin-top: 0; }
+
+  .areas:has([value="colombo"]:checked) .ticket-colombo,
+  .areas:has([value="kandy"]:checked) .ticket-kandy,
+  .areas:has([value="galle"]:checked) .ticket-galle,
+  .areas:has([value="pickup"]:checked) .ticket-pickup { display: block; }
 }
 
 /*-----------------------------------*\
@@ -276,82 +410,188 @@
 \*-----------------------------------*/
 
 .newsletter {
-  display: grid;
-  gap: 24px clamp(48px, 8vw, 144px);
-  align-items: center;
-  padding: clamp(56px, 6vw, 96px) clamp(20px, 5vw, 80px);
-  background-color: var(--cream);
-  color: var(--night);
-  --btn: var(--night);
-  --btn-ink: var(--cream);
+  --surface: var(--cream);
   --btn-dot: var(--amber);
-  --btn-arrow: var(--night);
-  --btn-hover: hsl(22, 34%, 16%);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin: 104px clamp(8px, 1vw, 16px) 0;
+  padding: 0 20px 40px;
+  border-radius: clamp(32px, 4vw, 56px);
+  text-align: center;
 }
 
-.newsletter :focus-visible { outline-color: var(--night); }
+.newsletter-food {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  margin: -64px 0 24px;
+}
 
-.newsletter-form { margin-top: 20px; }
+.newsletter-food img { width: auto; height: 190px; }
+
+.newsletter > p { max-width: 40ch; margin-top: 16px; font-size: 1.8rem; line-height: 1.45; }
+
+.newsletter-form { width: min(100%, 520px); margin-top: 28px; }
 
 .newsletter label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   font-weight: 500;
 }
 
+/* One pill: the button sits inside the box. */
 .newsletter-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  padding: 6px;
+  background-color: white;
+  border-radius: 100px;
 }
 
+.newsletter-row:has(input:focus-visible) { outline: 3px solid var(--night); outline-offset: 2px; }
+
 .newsletter input {
-  flex: 1 1 220px;
+  flex: 1;
   min-width: 0;
-  min-height: 52px;
-  padding: 0 22px;
-  background-color: white;
-  border: 2px solid var(--night);
-  border-radius: 100px;
+  padding: 0 8px 0 20px;
+  background: none;
+  border: 0;
+  outline: none;
   color: var(--night);
   font: inherit;
+  caret-color: hsl(20, 92%, 44%);
 }
 
 .newsletter input::placeholder { color: hsl(20, 12%, 38%); }
 
 .newsletter-note {
   min-height: 1.6em;
-  margin-top: 8px;
+  margin-top: 10px;
   font-weight: 500;
 }
 
-@media (min-width: 600px) {
-  .why-list { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 480px) {
+  .newsletter .btn { gap: 0; padding-left: 18px; padding-right: 18px; }
+  .newsletter .btn-icon { display: none; }
+}
+
+@media (min-width: 640px) {
+
+  .special-title { max-width: 12ch; }
+
+  .why-list { grid-template-columns: repeat(12, 1fr); gap: 16px; }
+
+  .why-card p { max-width: 24ch; }
 
   .why-card {
-    display: flex;
-    flex-direction: column;
-    min-height: 240px;
+    grid-column: span 7;
+    min-height: clamp(320px, 30vw, 460px);
+    padding: clamp(24px, 2.4vw, 40px);
   }
 
-  .why-card ion-icon { margin-bottom: auto; }
+  .why-card:nth-child(4n + 2),
+  .why-card:nth-child(4n + 3) { grid-column: span 5; }
+
+  .why-card img { --w: 58%; --off: -10%; }
+
+  /* Narrow cards hold their dish at the top, clear of the words. */
+  .why-card:is(:nth-child(4n + 2), :nth-child(4n + 3)) img {
+    --w: 86%;
+    --off: -26%;
+    top: 27%;
+  }
+
+  .why-card[data-category="drinks"] img { --w: 38%; --off: 8%; top: 56%; }
+
 }
 
 @media (min-width: 900px) {
 
   .special {
-    grid-template-columns: 1.1fr 1fr;
-    padding-block: 48px;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+    margin-top: 112px;
+    padding-block: 56px;
   }
 
-  .special-food { margin-top: -112px; }
+  .special-title { max-width: 7ch; font-size: clamp(6.4rem, min(9.4vw, 14svh), 15rem); }
 
-  .why-list { grid-template-columns: repeat(4, 1fr); }
+  .special-info { position: relative; z-index: 1; }
 
-  .review-list { grid-template-columns: repeat(3, 1fr); }
+  .special-food {
+    order: 0;
+    margin: -112px -2vw -24px 0;
+  }
 
-  .delivery-grid,
-  .newsletter { grid-template-columns: 1fr 1fr; }
+  .special-food img { width: 58%; max-width: none; }
+
+  .special-price { right: 0; bottom: 0; }
+
+  .review-list { grid-template-columns: repeat(3, 1fr); align-items: start; }
+
+  .review:nth-child(2) { margin-top: 64px; }
+
+  .delivery-grid { grid-template-columns: 1fr 1fr; }
+
+  .newsletter {
+    margin-top: 144px;
+    padding-block: clamp(64px, 6vw, 96px);
+  }
+
+  .newsletter-food { display: contents; }
+
+  .newsletter-food img {
+    position: absolute;
+    bottom: 32px;
+    left: 4%;
+    height: calc(100% + 32px);
+    max-width: 19%;
+    object-fit: contain;
+    object-position: center bottom;
+    rotate: -5deg;
+  }
+
+  .newsletter-food img + img { left: auto; right: 4%; max-width: 24%; rotate: 5deg; }
+
+  .newsletter-form { width: min(44vw, 520px); }
+
+  .newsletter .section-title { font-size: clamp(4.4rem, 6.2vw, 9.6rem); }
+
+}
+
+/*-----------------------------------*\
+  motion
+\*-----------------------------------*/
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .why-card img { transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1), rotate 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  .ticket { animation: ticket-in 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  @keyframes ticket-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+  @media (hover: hover) {
+    .why-card:hover img { scale: 1.08; rotate: -5deg; }
+  }
+
+  @supports (animation-timeline: view()) {
+
+    .special-food { view-timeline: --special; }
+
+    .special-food img {
+      animation: burger-in linear both;
+      animation-timeline: --special;
+      animation-range: entry 0% cover 45%;
+    }
+
+    .special-food img:first-child { --from: -34%; --turn: -22deg; }
+    .special-food img + img { --from: 34%; --turn: 22deg; }
+
+    @keyframes burger-in { from { transform: translateX(var(--from)) rotate(var(--turn)); } to { transform: none; } }
+
+  }
 
 }
 

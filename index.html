@@ -281,18 +281,16 @@
         -->
 
         <section class="special" id="special" data-id="double-burger-combo" data-price="2990">
-          <div class="special-food">
-            <img src="./assets/media/menu-crispy-chicken-burger.webp" width="720" height="595" loading="lazy" alt="">
-            <img src="./assets/media/menu-bbq-chicken-burger.webp" width="658" height="644" loading="lazy" alt="">
-          </div>
           <div class="special-info">
             <p class="special-tag">Limited-time offer</p>
             <h2 class="special-title">Crave More, Spend Less!</h2>
-            <div class="special-deal">
-              <h3 class="item-name">Double Burger Combo</h3>
-              <p class="special-price"><span>Rs.</span> 2,990</p>
-            </div>
+            <h3 class="item-name">Double Burger Combo</h3>
             <button type="button" class="btn" aria-label="Order Now, add Double Burger Combo to cart" data-add>Order Now <span class="btn-icon" aria-hidden="true"></span></button>
+          </div>
+          <div class="special-food">
+            <img src="./assets/media/menu-crispy-chicken-burger.webp" width="720" height="595" loading="lazy" alt="">
+            <img src="./assets/media/menu-bbq-chicken-burger.webp" width="658" height="644" loading="lazy" alt="">
+            <p class="special-price"><span>Rs.</span> 2,990</p>
           </div>
         </section>
 
@@ -802,21 +800,25 @@
               <ion-icon name="leaf-outline" aria-hidden="true"></ion-icon>
               <h3>Fresh Ingredients</h3>
               <p>Vegetables, meat and dairy, prepared fresh in the kitchen each day.</p>
+              <img src="./assets/media/menu-mint-lime-mojito.webp" width="576" height="881" loading="lazy" alt="">
             </li>
-            <li class="why-card" data-category="burgers">
+            <li class="why-card" data-category="pastas">
               <ion-icon name="restaurant-outline" aria-hidden="true"></ion-icon>
               <h3>Expert Chefs</h3>
               <p>Cooks who know their grill, their dough and their sauces.</p>
+              <img src="./assets/media/menu-spaghetti.webp" width="720" height="399" loading="lazy" alt="">
             </li>
             <li class="why-card" data-category="pizzas">
               <ion-icon name="bicycle-outline" aria-hidden="true"></ion-icon>
               <h3>Fast Delivery</h3>
               <p>Hot food from the nearest branch straight to your door.</p>
+              <img src="./assets/media/menu-extra-cheese-pizza.webp" width="702" height="487" loading="lazy" alt="">
             </li>
             <li class="why-card" data-category="desserts">
               <ion-icon name="pricetag-outline" aria-hidden="true"></ion-icon>
               <h3>Affordable Prices</h3>
               <p>Generous plates at prices that work for any day of the week.</p>
+              <img src="./assets/media/menu-burger-platter.webp" width="700" height="480" loading="lazy" alt="">
             </li>
           </ul>
         </section>
@@ -865,18 +867,27 @@
           </div>
           <ul class="review-list">
             <li class="review" data-category="burgers">
-              <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
-              <blockquote>The burgers are amazing! Fresh, juicy and absolutely delicious.</blockquote>
+              <div class="bubble">
+                <img src="./assets/media/menu-bbq-chicken-burger.webp" width="658" height="644" loading="lazy" alt="">
+                <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
+                <blockquote>The burgers are amazing! Fresh, juicy and absolutely delicious.</blockquote>
+              </div>
               <p class="review-name"><span class="avatar" aria-hidden="true">C</span> Colombo customer</p>
             </li>
             <li class="review" data-category="pizzas">
-              <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
-              <blockquote>The pizza arrived hot and the cheese was still stretching.</blockquote>
+              <div class="bubble">
+                <img src="./assets/media/menu-margherita-pizza.webp" width="700" height="410" loading="lazy" alt="">
+                <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
+                <blockquote>The pizza arrived hot and the cheese was still stretching.</blockquote>
+              </div>
               <p class="review-name"><span class="avatar" aria-hidden="true">K</span> Kandy customer</p>
             </li>
             <li class="review" data-category="desserts">
-              <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
-              <blockquote>We came for pasta and stayed for the berry macaron.</blockquote>
+              <div class="bubble">
+                <img src="./assets/media/menu-berry-macaron.webp" width="506" height="616" loading="lazy" alt="">
+                <p class="stars" role="img" aria-label="5 out of 5 stars"></p>
+                <blockquote>We came for pasta and stayed for the berry macaron.</blockquote>
+              </div>
               <p class="review-name"><span class="avatar" aria-hidden="true">G</span> Galle customer</p>
             </li>
           </ul>
@@ -895,15 +906,49 @@
               <li><h3>Call your branch</h3><p>Ring the nearest branch and read them your cart.</p></li>
               <li><h3>Delivery or pickup</h3><p>Wait at home, or collect it from the counter for free.</p></li>
             </ol>
-            <table class="rates">
-              <thead><tr><th scope="col">Area</th><th scope="col">Ready in</th><th scope="col">Charge</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Colombo</th><td>30–45 min</td><td>Rs. 300</td></tr>
-                <tr><th scope="row">Kandy</th><td>30–45 min</td><td>Rs. 250</td></tr>
-                <tr><th scope="row">Galle</th><td>35–50 min</td><td>Rs. 250</td></tr>
-                <tr><th scope="row">Pickup</th><td>20 min</td><td>Free</td></tr>
-              </tbody>
-            </table>
+
+            <!-- The chosen area decides which ticket shows. No script needed. -->
+            <div class="areas">
+              <fieldset class="area-picker">
+                <legend>Where should it go?</legend>
+                <label><input type="radio" name="area" value="colombo" checked> Colombo</label>
+                <label><input type="radio" name="area" value="kandy"> Kandy</label>
+                <label><input type="radio" name="area" value="galle"> Galle</label>
+                <label><input type="radio" name="area" value="pickup"> Pickup</label>
+              </fieldset>
+              <div class="ticket ticket-colombo">
+                <h3>Delivery in Colombo</h3>
+                <p class="ticket-time"><span class="sr-only">Ready in</span> 30–45 min</p>
+                <div class="ticket-foot">
+                  <p>Charge <strong>Rs. 300</strong></p>
+                  <a href="tel:+9412345678" class="btn" aria-label="Call the Colombo branch, +94 12345678">Call Colombo <span class="btn-icon" aria-hidden="true"></span></a>
+                </div>
+              </div>
+              <div class="ticket ticket-kandy">
+                <h3>Delivery in Kandy</h3>
+                <p class="ticket-time"><span class="sr-only">Ready in</span> 30–45 min</p>
+                <div class="ticket-foot">
+                  <p>Charge <strong>Rs. 250</strong></p>
+                  <a href="tel:+9481234567" class="btn" aria-label="Call the Kandy branch, +94 81234567">Call Kandy <span class="btn-icon" aria-hidden="true"></span></a>
+                </div>
+              </div>
+              <div class="ticket ticket-galle">
+                <h3>Delivery in Galle</h3>
+                <p class="ticket-time"><span class="sr-only">Ready in</span> 35–50 min</p>
+                <div class="ticket-foot">
+                  <p>Charge <strong>Rs. 250</strong></p>
+                  <a href="tel:+9419876543" class="btn" aria-label="Call the Galle branch, +94 19876543">Call Galle <span class="btn-icon" aria-hidden="true"></span></a>
+                </div>
+              </div>
+              <div class="ticket ticket-pickup">
+                <h3>Pickup from any branch</h3>
+                <p class="ticket-time"><span class="sr-only">Ready in</span> 20 min</p>
+                <div class="ticket-foot">
+                  <p>Charge <strong>Free</strong></p>
+                  <a href="#contact-us" class="btn">See Branches <span class="btn-icon" aria-hidden="true"></span></a>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -959,18 +1004,20 @@
         -->
 
         <section class="newsletter" id="newsletter">
-          <h2 class="section-title">Get the Inside Scoop!</h2>
-          <div>
-            <p>Exclusive promotions and new dishes, sent to your inbox before anyone else hears.</p>
-            <form class="newsletter-form" data-newsletter data-endpoint="" novalidate>
-              <label for="newsletter-email">Email address</label>
-              <div class="newsletter-row">
-                <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="you@example.com" required>
-                <button class="btn">Subscribe <span class="btn-icon" aria-hidden="true"></span></button>
-              </div>
-              <p class="newsletter-note" role="status" data-newsletter-note></p>
-            </form>
+          <div class="newsletter-food" aria-hidden="true">
+            <img src="./assets/media/menu-cookie-cupcake.webp" width="720" height="953" loading="lazy" alt="">
+            <img src="./assets/media/menu-strawberry-soda.webp" width="502" height="894" loading="lazy" alt="">
           </div>
+          <h2 class="section-title">Get the Inside Scoop!</h2>
+          <p>Exclusive promotions and new dishes, sent to your inbox before anyone else hears.</p>
+          <form class="newsletter-form" data-newsletter data-endpoint="" novalidate>
+            <label for="newsletter-email">Email address</label>
+            <div class="newsletter-row">
+              <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+              <button class="btn">Subscribe <span class="btn-icon" aria-hidden="true"></span></button>
+            </div>
+            <p class="newsletter-note" role="status" data-newsletter-note></p>
+          </form>
         </section>
 
 
