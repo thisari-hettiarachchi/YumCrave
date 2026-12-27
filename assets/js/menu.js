@@ -40,6 +40,23 @@
     deal();
   }
 
+  function goToList() {
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: "start" });
+  }
+
+  // search.js asks for a list of dishes instead of a category.
+  document.addEventListener("menu:show", (event) => {
+    const { name, ids } = event.detail;
+    [...filters.children].forEach((button) => button.setAttribute("aria-pressed", "false"));
+    title.textContent = name;
+    showAll.hidden = false;
+    items.forEach((item) => { item.hidden = !ids.includes(item.dataset.id); });
+    deal();
+    goToList();
+  });
+
   [...filters.children].forEach((button) => {
     const total = items.filter((item) => matches(item, button.dataset.filter)).length;
     button.querySelector("[data-count]").textContent = `${total} ${total === 1 ? "item" : "items"}`;
@@ -53,9 +70,7 @@
 
   showAll.addEventListener("click", () => {
     show("all");
-    title.tabIndex = -1;
-    title.focus({ preventScroll: true });
-    title.scrollIntoView({ block: "start" });
+    goToList();
   });
 
   // Links elsewhere on the page can open one category.

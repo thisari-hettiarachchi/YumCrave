@@ -133,6 +133,9 @@
   letter-spacing: -0.03em;
 }
 
+/* Focused by script after a search, only to move screen readers there. */
+.list-title:focus { outline: none; }
+
 .show-all { margin: 40px auto 0; display: flex; width: fit-content; }
 
 .show-all[hidden],

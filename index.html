@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="./assets/css/sections.css">
     <link rel="stylesheet" href="./assets/css/cart.css">
 
-    <noscript><style>[data-add], .cart-btn { display: none; }</style></noscript>
+    <noscript><style>[data-add], .cart-btn, .search-btn { display: none; }</style></noscript>
 
   </head>
 
@@ -59,16 +59,20 @@
         </nav>
 
         <div class="header-btn-group">
-          <button class="search-btn" aria-label="Search" data-search-btn>
+          <button type="button" class="search-btn" aria-label="Search the menu" aria-expanded="false" aria-controls="search-bar" data-search-btn>
             <ion-icon name="search-outline"></ion-icon>
           </button>
           <button type="button" class="cart-btn" aria-label="Open cart, empty" aria-haspopup="dialog" data-cart-open>
             <ion-icon name="bag-handle-outline"></ion-icon>
             <span class="cart-count" data-cart-count hidden></span>
           </button>
-          <div class="search-bar hidden">
-            <input type="text" placeholder="Search..." data-search-input>
-          </div>
+          <form class="search-bar hidden" id="search-bar" role="search" data-search>
+            <input type="search" placeholder="Search dishes" aria-label="Search dishes" autocomplete="off" enterkeyhint="search" data-search-input>
+            <div class="search-panel" data-search-panel hidden>
+              <p role="status" data-search-status></p>
+              <ul data-search-results></ul>
+            </div>
+          </form>
         </div>
 
         
@@ -1060,6 +1064,7 @@
         <script src="./assets/js/about.js" defer></script>
         <script src="./assets/js/menu.js" defer></script>
         <script src="./assets/js/cart.js" defer></script>
+        <script src="./assets/js/search.js" defer></script>
         <script src="./assets/js/newsletter.js" defer></script>
 
         <!-- 

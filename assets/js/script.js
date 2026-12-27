@@ -37,36 +37,3 @@ window.addEventListener("scroll", function () {
     backTopBtn.classList.remove("active");
   }
 });
-
-
-/**
- * search bar
- */
-
-
-document.addEventListener("DOMContentLoaded", () => {
-  const searchBtn = document.querySelector("[data-search-btn]");
-  const searchBar = document.querySelector(".search-bar");
-  const searchInput = document.querySelector("[data-search-input]");
-
-  searchBtn.addEventListener("click", () => {
-    searchBar.classList.toggle("hidden");
-    if (!searchBar.classList.contains("hidden")) {
-      searchInput.focus(); 
-    }
-  });
-
-  searchInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      console.log("Search query:", searchInput.value); 
-      searchBar.classList.add("hidden");
-      searchInput.value = ""; 
-    }
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!searchBar.contains(event.target) && !searchBtn.contains(event.target)) {
-      searchBar.classList.add("hidden");
-    }
-  });
-});
