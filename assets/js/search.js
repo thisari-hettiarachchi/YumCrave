@@ -9,6 +9,8 @@
   const toggle = document.querySelector("[data-search-btn]");
   if (!form || !toggle) return;
 
+  const header = form.closest("[data-header]");
+  const icon = toggle.querySelector("ion-icon");
   const input = form.querySelector("[data-search-input]");
   const panel = form.querySelector("[data-search-panel]");
   const status = form.querySelector("[data-search-status]");
@@ -120,7 +122,12 @@
   }
 
   function setOpen(open) {
+    // The full-screen menu would cover the results. It closes first, because
+    // its click would count as one outside an open search box.
+    if (open) document.querySelector("[data-menu-toggle-btn].active")?.click();
     form.classList.toggle("hidden", !open);
+    header.classList.toggle("searching", open);
+    icon.setAttribute("name", open ? "close-outline" : "search-outline");
     toggle.setAttribute("aria-expanded", String(open));
     if (open) {
       input.focus();

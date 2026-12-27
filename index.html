@@ -48,13 +48,6 @@
         </nav>
 
         <div class="header-btn-group">
-          <button type="button" class="search-btn" aria-label="Search the menu" aria-expanded="false" aria-controls="search-bar" data-search-btn>
-            <ion-icon name="search-outline"></ion-icon>
-          </button>
-          <button type="button" class="cart-btn" aria-label="Open cart, empty" aria-haspopup="dialog" data-cart-open>
-            <ion-icon name="bag-handle-outline"></ion-icon>
-            <span class="cart-count" data-cart-count hidden></span>
-          </button>
           <form class="search-bar hidden" id="search-bar" role="search" data-search>
             <input type="search" placeholder="Search dishes" aria-label="Search dishes" autocomplete="off" enterkeyhint="search" data-search-input>
             <div class="search-panel" data-search-panel hidden>
@@ -62,15 +55,20 @@
               <ul data-search-results></ul>
             </div>
           </form>
+          <button type="button" class="search-btn" aria-label="Search the menu" aria-expanded="false" aria-controls="search-bar" data-search-btn>
+            <ion-icon name="search-outline"></ion-icon>
+          </button>
+          <button type="button" class="cart-btn" aria-label="Open cart, empty" aria-haspopup="dialog" data-cart-open>
+            <ion-icon name="bag-handle-outline"></ion-icon>
+            <span class="cart-count" data-cart-count hidden></span>
+          </button>
         </div>
 
-        
-
-          <button type="button" class="nav-toggle-btn" aria-label="Menu" aria-expanded="false" aria-controls="navbar" data-menu-toggle-btn>
-            <span class="line top"></span>
-            <span class="line middle"></span>
-            <span class="line bottom"></span>
-          </button>
+        <button type="button" class="nav-toggle-btn" aria-label="Menu" aria-expanded="false" aria-controls="navbar" data-menu-toggle-btn>
+          <span class="line top"></span>
+          <span class="line middle"></span>
+          <span class="line bottom"></span>
+        </button>
 
       </div>
     </header>
