@@ -1,0 +1,340 @@
+/*-----------------------------------*\
+  #FOOD STORY
+  Every scene is a tall section with a sticky stage. story.js maps scroll to
+  the clip's time and fades each scene in over the one before it. When a dish
+  is finished, its name rises from behind the table: the name sits between the
+  clip and a cut-out of the food (.scene-front).
+  Without JS, or with reduced motion, each scene is a plain static block.
+\*-----------------------------------*/
+
+/*
+  --frame-h   height of the clip on screen; its full 16:9 picture is never cropped
+              vertically, so tall dishes keep their tops and plates
+  --media-h   height of the area the clip sits in, at the bottom
+  --table     where the table edge is in the clip, as a share of its height
+  --name-base where the dish name stands, same scale; just below the top of the
+              food, so the food touches the name but never hides it
+*/
+.scene {
+  --accent: var(--amber);
+  --frame-h: 56.25vw;
+  --media-h: var(--frame-h);
+  --name-size: min(23vw, var(--frame-h) * 0.4);
+  --name-base: 0.33;
+  --table: 0.566;
+  position: relative;
+}
+
+/* Colours are picked from the food itself. */
+.scene-pizza { --accent: hsl(9, 92%, 62%); --name-size: min(29vw, var(--frame-h) * 0.5); --name-base: 0.435; --table: 0.503; }
+.scene-pasta { --accent: hsl(42, 96%, 62%); --name-size: min(26vw, var(--frame-h) * 0.46); --name-base: 0.36; --table: 0.584; }
+.scene-dessert { --accent: hsl(348, 88%, 68%); --name-size: min(20vw, var(--frame-h) * 0.4); --name-base: 0.33; --table: 0.572; }
+.scene-drink { --accent: hsl(74, 74%, 56%); --name-size: min(17vw, var(--frame-h) * 0.42); --name-base: 0.53; --table: 0.627; }
+
+.scene-anchor {
+  position: absolute;
+  top: 0;
+}
+
+.scene-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--night);
+}
+
+.scene-media {
+  position: relative;
+  height: var(--media-h);
+}
+
+.scene-video,
+.scene-front {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: var(--frame-h);
+  object-fit: cover;
+  object-position: right center;
+}
+
+/* A window that ends at the table edge, so the name can rise from behind it. */
+.scene-name {
+  position: absolute;
+  inset: -30vh 0 auto 0;
+  height: calc(30vh + var(--media-h) - var(--frame-h) * (1 - var(--table)));
+  overflow: hidden;
+}
+
+.scene-name span {
+  position: absolute;
+  top: calc(30vh + var(--media-h) - var(--frame-h) * (1 - var(--name-base) + var(--name-lift, 0)) - var(--name-size) * 0.8175);
+  left: 3.5vw;
+  color: var(--accent);
+  font-family: 'Rubik', sans-serif;
+  font-size: var(--name-size);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.scene-body {
+  display: grid;
+  gap: 32px;
+  padding: 32px clamp(20px, 5vw, 80px) 72px;
+}
+
+.scene-title {
+  max-width: 9ch;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 800;
+  font-size: clamp(5.6rem, 7.6vw, 12rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.scene-text {
+  max-width: 40ch;
+  font-size: clamp(1.6rem, 1.35vw, 2rem);
+  color: var(--cream);
+}
+
+.scene-btn {
+  --btn: var(--accent, var(--amber));
+  margin-top: 24px;
+}
+
+.scene-steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  color: var(--accent);
+  font-family: 'Rubik', sans-serif;
+  font-weight: 500;
+}
+
+.dish-rail { display: none; }
+
+/*-----------------------------------*\
+  scroll-driven mode, switched on by story.js
+\*-----------------------------------*/
+
+/* --fade is the stretch of scroll where one scene dissolves into the next. */
+.story.is-live {
+  --fade: 60vh;
+}
+
+.is-live .scene {
+  height: calc(320vh + var(--fade) * 2);
+  margin-top: calc(-100vh - var(--fade));
+}
+
+.is-live .scene:first-child {
+  height: calc(400vh + var(--fade));
+  margin-top: 0;
+}
+
+/* Scenes overlap, so only the visible stage may take clicks. */
+.is-live .scene { pointer-events: none; }
+
+.is-live .scene-stage { pointer-events: auto; }
+
+.is-live .scene-anchor { top: var(--fade); }
+
+.is-live .scene-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  height: 100svh;
+  padding-block: 64px 60px;
+}
+
+/* The food sits in the right 63% of every clip. Phones show the right 67%. */
+.is-live .scene { --frame-h: min(83vw, 50svh); }
+
+/* Phones have room above the clip, so the name can stand clear of the food. */
+@media (max-aspect-ratio: 6 / 5) {
+  .is-live .scene:not(.scene-drink) { --name-lift: 0.075; }
+}
+
+.is-live .scene-media { flex: none; }
+
+.is-live :is(.scene-video, .scene-front) {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 10%, black 88%, transparent);
+}
+
+.is-live .scene-name span {
+  opacity: 0;
+  transform: translateY(2em);
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0.75, 0), opacity 0s 0.45s;
+}
+
+.is-live .scene-front {
+  opacity: 0;
+  transition: opacity 0s 0.45s;
+}
+
+.is-live .is-served .scene-name span {
+  opacity: 1;
+  transform: none;
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0s;
+}
+
+.is-live .is-served .scene-front {
+  opacity: 1;
+  transition: none;
+}
+
+/* A tall glass would hide the name on phones, so move it to the right. */
+.is-live .scene-drink :is(.scene-video, .scene-front) { object-position: 58% center; }
+
+/* Title, ingredient names and dish details share one spot and take turns. */
+.is-live .scene-body { padding-block: 8px 24px; }
+
+.is-live .scene-body > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.is-live .scene-body > .is-on,
+.is-live .scene-body > :focus-within {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.is-live .scene-steps { display: grid; }
+
+.is-live .scene-steps li {
+  grid-area: 1 / 1;
+  max-width: 8ch;
+  font-size: clamp(4.4rem, 7vw, 11rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(-0.4em);
+  transition: clip-path 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.is-live .scene-steps li.is-on {
+  clip-path: inset(-0.1em -1em -0.2em -0.1em);
+  transform: none;
+}
+
+.is-live .scene-steps li.is-past {
+  clip-path: inset(100% 0 0 0);
+  transform: translateY(0.4em);
+}
+
+/* Progress through the menu, one bar per dish */
+.is-live .dish-rail {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(6px, 1vw, 16px);
+  padding: 0 clamp(20px, 5vw, 80px);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0s 0.3s;
+}
+
+.in-story .is-live .dish-rail {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.dish-rail a {
+  position: relative;
+  padding: 14px 0 18px;
+  border-top: 2px solid hsla(30, 60%, 91%, 0.28);
+  color: var(--cream-dim);
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(1.2rem, 1.1vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.dish-rail a::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--cream);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+.dish-rail a:is(:hover, [aria-current]) { color: white; }
+
+/**
+ * landscape screens: the whole clip fits below the header, against the right
+ * edge, and melts into the dark on its left. Words use the empty left side.
+ */
+
+@media (min-width: 768px) and (min-aspect-ratio: 6 / 5) {
+
+  .is-live .scene {
+    --frame-h: min(56.25vw, 100svh - 56px);
+    --media-h: 100svh;
+  }
+
+  .is-live .scene-stage {
+    display: block;
+    padding-block: 0;
+  }
+
+  .is-live .scene-media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .is-live .scene :is(.scene-video, .scene-front) {
+    width: calc(var(--frame-h) * 16 / 9);
+    clip-path: inset(0 0 0 3%); /* hides a hairline browsers leave at the masked edge */
+    -webkit-mask-image: linear-gradient(to right, transparent 4%, hsla(0, 0%, 0%, 0.12) 7%, hsla(0, 0%, 0%, 0.55) 16%, black 27%), linear-gradient(to bottom, transparent, black 9%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 4%, hsla(0, 0%, 0%, 0.12) 7%, hsla(0, 0%, 0%, 0.55) 16%, black 27%), linear-gradient(to bottom, transparent, black 9%);
+    mask-composite: intersect;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  .is-live .scene-body {
+    position: relative;
+    width: 48%;
+    height: 100%;
+    padding-block: 80px clamp(72px, 13vh, 128px);
+  }
+
+  .is-live .scene-body > * { align-self: center; }
+
+  .is-live .scene-body > [data-details] { align-self: end; }
+
+}
+
+/* Opening title, once, on load */
+@media (prefers-reduced-motion: no-preference) {
+  .is-live .scene-title { animation: title-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  @keyframes title-in {
+    from { clip-path: inset(0 0 100% 0); transform: translateY(0.35em); }
+    to { clip-path: inset(-0.1em -1em -0.2em -0.1em); transform: none; }
+  }
+}

@@ -1,0 +1,322 @@
+/*-----------------------------------*\
+  #MENU CARDS
+  Wide screens: the cards are dealt out from one pile, then the food lands on
+  them. Phones: each card sticks and the next one slides over it.
+  menu.js adds .is-ready and .is-in. Without it the cards are simply there.
+\*-----------------------------------*/
+
+.menu-cards { padding: clamp(72px, 9vw, 136px) clamp(20px, 5vw, 80px) clamp(48px, 8vw, 120px); }
+
+.menu-title {
+  max-width: 12ch;
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(5.2rem, 9vw, 14rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.menu-cards { --card: var(--cream); }
+
+/* Categories, in the same colours as the food scenes */
+.item-filter {
+  display: flex;
+  gap: 8px;
+  margin: 32px calc(clamp(20px, 5vw, 80px) * -1) 0;
+  padding: 6px clamp(20px, 5vw, 80px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.item-filter[hidden] { display: none; }
+
+.item-filter button {
+  flex: none;
+  padding: 14px 24px;
+  background-color: var(--night-raised);
+  border: 0;
+  border-radius: 100px;
+  color: var(--cream);
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(1.7rem, 1.6vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+:is([data-filter="burgers"], [data-category="burgers"]) { --card: hsl(32, 100%, 59%); }
+:is([data-filter="pizzas"], [data-category="pizzas"]) { --card: hsl(9, 92%, 62%); }
+:is([data-filter="pastas"], [data-category="pastas"]) { --card: hsl(42, 96%, 62%); }
+:is([data-filter="desserts"], [data-category="desserts"]) { --card: hsl(348, 88%, 72%); }
+:is([data-filter="drinks"], [data-category="drinks"]) { --card: hsl(74, 74%, 56%); }
+
+.item-filter button:hover { color: var(--card); }
+
+.item-filter button[aria-pressed="true"] {
+  background-color: var(--card);
+  color: var(--night);
+}
+
+.item[hidden] { display: none; }
+
+.item-list {
+  display: grid;
+  grid-auto-rows: 1fr; /* same height, so each card hides the one below it */
+  gap: 32px clamp(16px, 2vw, 32px);
+  margin-top: 40px;
+  list-style: none;
+}
+
+.item {
+  position: sticky;
+  top: calc(72px + min(var(--i), 6) * 8px); /* the pile stops growing at 7 */
+}
+
+.item-deal { height: 100%; perspective: 1100px; }
+
+/* A dark card with a coloured stage behind the food. On hover the stage
+   grows over the whole card, so the text switches to dark ink. */
+.item-card {
+  --stage: 284px;
+  --ink: var(--cream);
+  --ink-dim: var(--cream-dim);
+  --btn: var(--card);
+  --btn-hover: var(--card);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 24px 24px;
+  background-color: var(--night-raised);
+  border-radius: 28px;
+  color: var(--ink);
+  transform-style: preserve-3d;
+}
+
+.item-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1; /* behind the text, above the dark card */
+  background-color: var(--card);
+  border-radius: inherit;
+  clip-path: inset(0 0 calc(100% - var(--stage)) 0 round 28px);
+}
+
+.item-food {
+  position: relative;
+  height: 240px;
+  margin-top: 24px;
+  transform-style: preserve-3d;
+}
+
+.item-food::before {
+  content: "";
+  position: absolute;
+  inset: auto 12% -10px;
+  height: 28px;
+  background: radial-gradient(closest-side, hsla(20, 40%, 3%, 0.5), transparent);
+}
+
+.item-food img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.item-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 44px;
+}
+
+.item-name {
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(2.6rem, 2.1vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.item-text {
+  max-width: 36ch;
+  margin: 10px 0 24px;
+  color: var(--ink-dim);
+  line-height: 1.45;
+}
+
+.item-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.item-price {
+  font-family: 'Rubik', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.item-price span {
+  color: var(--ink-dim);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* The whole card is the link. */
+.item-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.item-btn:focus-visible { outline: none; }
+
+.item-card:has(.item-btn:focus-visible) {
+  outline: 3px solid var(--cream);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+
+  .item-card:hover {
+    --ink: var(--night);
+    --ink-dim: hsl(20, 40%, 14%);
+    --btn: var(--night);
+    --btn-hover: var(--night);
+    --btn-ink: var(--cream);
+    --btn-dot: var(--card);
+    --btn-arrow: var(--night);
+  }
+
+  .item-card:hover::before { clip-path: inset(0 0 0 0 round 28px); }
+
+}
+
+@media (min-width: 768px) {
+
+  .item-list {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-flow: dense;
+    grid-auto-rows: auto;
+    row-gap: 88px;
+    margin-top: 104px;
+  }
+
+  .item { position: relative; top: auto; }
+
+  /* The food is taller than its space, so it breaks out over the top edge. */
+  .item-card { --stage: 244px; }
+
+  .item-food {
+    height: 280px;
+    margin-top: -64px;
+  }
+
+  .item-info { margin-top: 48px; }
+
+  .item-wide { grid-column: span 2; }
+
+  .item-wide .item-card {
+    display: grid;
+    grid-template-columns: 57% 1fr;
+    gap: 0 56px;
+    padding: 24px 32px 24px 24px;
+  }
+
+  .item-wide .item-card::before { clip-path: inset(0 calc(43% - 20px) 0 0 round 28px); }
+
+  .item-wide .item-food {
+    height: auto;
+    min-height: 340px;
+    margin: -56px 0 40px;
+  }
+
+  .item-wide .item-food img { position: absolute; inset: 0; }
+
+  .item-wide .item-info {
+    justify-content: center;
+    margin-top: 0;
+  }
+
+  .item-wide .item-name { font-size: clamp(3.6rem, 3.8vw, 6rem); }
+
+  .item-wide .item-foot { margin-top: 0; }
+
+}
+
+@media (min-width: 768px) and (hover: hover) {
+  .item-wide .item-card:hover::before { clip-path: inset(0 0 0 0 round 28px); }
+}
+
+@media (min-width: 1100px) {
+  .item-list { grid-template-columns: repeat(3, 1fr); }
+}
+
+/*-----------------------------------*\
+  motion
+\*-----------------------------------*/
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .is-ready .item-food {
+    opacity: 0;
+    transform: translateY(-120px) rotate(-16deg) scale(0.8);
+  }
+
+  .is-ready .is-in .item-food {
+    opacity: 1;
+    transform: none;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    transition-delay: calc(0.3s + var(--turn, 0) * 0.11s);
+  }
+
+  @media (min-width: 768px) {
+
+    /* --from-x is set by menu.js: the way back to the middle of the row. */
+    .is-ready .item-deal {
+      opacity: 0;
+      transform: translate(var(--from-x, 0), 220px) rotate(var(--from-r, 0deg));
+    }
+
+    .is-ready .is-in .item-deal {
+      opacity: 1;
+      transform: none;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+      transition-delay: calc(var(--turn, 0) * 0.11s);
+    }
+
+  }
+
+  .item-card::before { transition: clip-path 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  :is(.item-name, .item-text, .item-price, .item-price span) { transition: color 0.3s ease; }
+
+  @media (hover: hover) {
+
+    .item-card {
+      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .item-food img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    .item-card:hover .item-food img { transform: translateZ(70px) translateY(-10px) rotate(-3deg) scale(1.06); }
+
+  }
+
+}
